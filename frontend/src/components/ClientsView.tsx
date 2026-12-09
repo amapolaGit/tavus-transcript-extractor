@@ -130,17 +130,17 @@ export function ClientsView({ notify }: ClientsViewProps) {
             </span>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-[17px] font-bold tracking-tight text-slate-900">Base de clientes</h2>
-                <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-slate-500 ring-1 ring-inset ring-slate-200">
+                <h2 className="text-[18px] font-bold tracking-tight text-slate-900">Base de clientes</h2>
+                <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 ring-1 ring-inset ring-slate-200">
                   <ShieldCheck size={10} />
                   Solo lectura
                 </span>
               </div>
-              <p className="mt-1 max-w-xl text-[11.5px] leading-relaxed text-slate-500">
+              <p className="mt-1 max-w-xl text-[12.5px] leading-relaxed text-slate-500">
                 Datos de contacto y seguimiento leidos directamente de Google Sheets y cruzados con las
-                conversaciones por <span className="font-mono text-[10.5px] text-slate-600">ID conversación</span>.
+                conversaciones por <span className="font-mono text-[11.5px] text-slate-600">ID conversación</span>.
               </p>
-              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-400">
+              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
                 {currentTab && (
                   <span className="inline-flex items-center gap-1.5">
                     <CheckCircle2 size={11} className="text-emerald-500" />
@@ -169,7 +169,7 @@ export function ClientsView({ notify }: ClientsViewProps) {
               type="button"
               onClick={() => void loadTab(activeTab, true)}
               disabled={loading}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[12px] font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
             >
               <RefreshCw size={12} className={loading ? 'animate-spin' : ''} />
               Actualizar
@@ -178,7 +178,7 @@ export function ClientsView({ notify }: ClientsViewProps) {
               type="button"
               onClick={handleExport}
               disabled={exporting || !table}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[11px] font-semibold text-slate-600 transition hover:border-amber-200 hover:bg-amber-50 hover:text-amber-700 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-[12px] font-semibold text-slate-600 transition hover:border-amber-200 hover:bg-amber-50 hover:text-amber-700 disabled:opacity-50"
             >
               {exporting ? <Loader2 size={12} className="animate-spin" /> : <Download size={12} />}
               Exportar CSV
@@ -188,7 +188,7 @@ export function ClientsView({ notify }: ClientsViewProps) {
                 href={openUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-slate-900 px-3 text-[11px] font-semibold text-white transition hover:bg-slate-800"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-slate-900 px-3 text-[12px] font-semibold text-white transition hover:bg-slate-800"
               >
                 <ExternalLink size={12} />
                 Abrir en Google Sheets
@@ -212,7 +212,7 @@ export function ClientsView({ notify }: ClientsViewProps) {
                       if (tab.name === activeTab && table) return;
                       void loadTab(tab.name);
                     }}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold transition ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold transition ${
                       active
                         ? 'bg-slate-900 text-white shadow-sm'
                         : 'border border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:text-slate-700'
@@ -220,7 +220,7 @@ export function ClientsView({ notify }: ClientsViewProps) {
                   >
                     {tab.name}
                     {active && table && (
-                      <span className="rounded-full bg-white/15 px-1.5 text-[9px] font-bold text-white/80">
+                      <span className="rounded-full bg-white/15 px-1.5 text-[10px] font-bold text-white/80">
                         {table.rows.length}
                       </span>
                     )}
@@ -236,7 +236,7 @@ export function ClientsView({ notify }: ClientsViewProps) {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Buscar en la hoja..."
-                className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50/60 pl-9 pr-3 text-[11.5px] text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-brand-300 focus:bg-white focus:ring-2 focus:ring-brand-100"
+                className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50/60 pl-9 pr-3 text-[13px] text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-brand-300 focus:bg-white focus:ring-2 focus:ring-brand-100"
               />
             </div>
           </div>
@@ -247,14 +247,14 @@ export function ClientsView({ notify }: ClientsViewProps) {
             <div className="flex flex-1 items-start gap-2.5">
               <AlertTriangle size={15} className="mt-0.5 shrink-0 text-rose-500" />
               <div>
-                <div className="text-[11.5px] font-semibold text-rose-800">No se pudo leer Google Sheets</div>
-                <p className="mt-0.5 text-[10.5px] leading-relaxed text-rose-700/80">{error}</p>
+                <div className="text-[12.5px] font-semibold text-rose-800">No se pudo leer Google Sheets</div>
+                <p className="mt-0.5 text-[11.5px] leading-relaxed text-rose-700/80">{error}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => void loadTab(activeTab, true)}
-              className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-3 text-[10.5px] font-semibold text-white transition hover:bg-rose-700"
+              className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-3 text-[11.5px] font-semibold text-white transition hover:bg-rose-700"
             >
               <RefreshCw size={11} />
               Reintentar
@@ -273,9 +273,9 @@ export function ClientsView({ notify }: ClientsViewProps) {
         ) : table ? (
           <>
             <div className="hidden overflow-x-auto md:block">
-              <table className="w-full min-w-[1050px] border-collapse text-left">
+              <table className="w-full min-w-[1150px] border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-slate-100 bg-slate-50/60 text-[9px] font-bold uppercase tracking-[0.07em] text-slate-400">
+                  <tr className="border-b border-slate-100 bg-slate-50/60 text-[11px] font-bold uppercase tracking-[0.07em] text-slate-400">
                     {table.headers.map((header, headerIndex) => (
                       <th key={`${header}-${headerIndex}`} className="whitespace-nowrap px-3 py-2.5 first:pl-5 last:pr-5">
                         {isDateColumn(header) ? (
@@ -296,7 +296,7 @@ export function ClientsView({ notify }: ClientsViewProps) {
                       {table.headers.map((header, columnIndex) => (
                         <td
                           key={`${header}-${columnIndex}`}
-                          className={`px-3 py-3 text-[10.5px] leading-relaxed text-slate-600 first:pl-5 last:pr-5 ${
+                          className={`px-3 py-3 text-[12.5px] leading-relaxed text-slate-600 first:pl-5 last:pr-5 ${
                             isWideColumn(header) ? 'min-w-[240px] max-w-[380px] whitespace-pre-wrap' : 'whitespace-nowrap'
                           }`}
                         >
@@ -324,7 +324,7 @@ export function ClientsView({ notify }: ClientsViewProps) {
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-4 py-3 sm:px-5">
-              <div className="text-[10.5px] text-slate-400">
+              <div className="text-[11.5px] text-slate-400">
                 {filteredRows.length > 0
                   ? `Mostrando ${(safePage - 1) * PAGE_SIZE + 1}-${Math.min(safePage * PAGE_SIZE, filteredRows.length)} de ${filteredRows.length}`
                   : 'Sin resultados'}
@@ -334,19 +334,19 @@ export function ClientsView({ notify }: ClientsViewProps) {
                   type="button"
                   onClick={() => setPage((value) => Math.max(1, value - 1))}
                   disabled={safePage <= 1}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 px-2.5 text-[10.5px] font-semibold text-slate-500 transition hover:bg-slate-50 disabled:opacity-40"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 px-2.5 text-[11.5px] font-semibold text-slate-500 transition hover:bg-slate-50 disabled:opacity-40"
                 >
                   <ChevronLeft size={12} />
                   Anterior
                 </button>
-                <span className="px-1 text-[10.5px] font-semibold text-slate-600">
+                <span className="px-1 text-[11.5px] font-semibold text-slate-600">
                   {safePage} / {totalPages}
                 </span>
                 <button
                   type="button"
                   onClick={() => setPage((value) => Math.min(totalPages, value + 1))}
                   disabled={safePage >= totalPages}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 px-2.5 text-[10.5px] font-semibold text-slate-500 transition hover:bg-slate-50 disabled:opacity-40"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 px-2.5 text-[11.5px] font-semibold text-slate-500 transition hover:bg-slate-50 disabled:opacity-40"
                 >
                   Siguiente
                   <ChevronRight size={12} />
@@ -359,10 +359,10 @@ export function ClientsView({ notify }: ClientsViewProps) {
         )}
       </section>
 
-      <p className="px-1 text-[10px] leading-relaxed text-slate-400">
+      <p className="px-1 text-[11px] leading-relaxed text-slate-400">
         La hoja se consulta en modo lectura con una cuenta de servicio. Las filas no se almacenan en disco:
         solo se mantienen en cache durante unos segundos. El cruce con Tavus usa la columna{' '}
-        <span className="font-mono text-[9.5px]">ID conversación</span>.
+        <span className="font-mono text-[11px]">ID conversación</span>.
       </p>
     </div>
   );
@@ -382,9 +382,9 @@ function SheetMobileRow({ headers, row }: { headers: string[]; row: string[] }) 
     <details className="group rounded-xl border border-slate-200 bg-white p-3.5">
       <summary className="flex cursor-pointer list-none items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-[9px] font-semibold uppercase tracking-wider text-slate-400">{date}</div>
-          <div className="mt-0.5 truncate text-[12px] font-semibold text-slate-800">{title}</div>
-          <div className="mt-0.5 truncate text-[10px] text-slate-400">
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">{date}</div>
+          <div className="mt-0.5 truncate text-[13px] font-semibold text-slate-800">{title}</div>
+          <div className="mt-0.5 truncate text-[11px] text-slate-400">
             {[company, row[idIndex >= 0 ? idIndex : -1]].filter(Boolean).join(' · ')}
           </div>
         </div>
@@ -393,8 +393,8 @@ function SheetMobileRow({ headers, row }: { headers: string[]; row: string[] }) 
       <dl className="mt-3 space-y-2 border-t border-slate-100 pt-3">
         {headers.map((header, index) => (
           <div key={`${header}-${index}`} className="grid grid-cols-[110px_1fr] gap-2">
-            <dt className="text-[9px] font-bold uppercase tracking-wider text-slate-400">{header}</dt>
-            <dd className="min-w-0 text-[10.5px] leading-relaxed text-slate-600">
+            <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{header}</dt>
+            <dd className="min-w-0 text-[11.5px] leading-relaxed text-slate-600">
               {renderSheetCell(header, row[index] ?? '')}
             </dd>
           </div>
@@ -456,8 +456,8 @@ function EmptyState({ message }: { message: string }) {
       <span className="grid h-11 w-11 place-items-center rounded-xl bg-slate-50 text-slate-300 ring-1 ring-slate-100">
         <Inbox size={20} />
       </span>
-      <p className="text-[11.5px] font-medium text-slate-500">{message}</p>
-      <p className="text-[10px] text-slate-400">Usa el boton Actualizar o revisa la hoja de Google.</p>
+      <p className="text-[12.5px] font-medium text-slate-500">{message}</p>
+      <p className="text-[11px] text-slate-400">Usa el boton Actualizar o revisa la hoja de Google.</p>
     </div>
   );
 }

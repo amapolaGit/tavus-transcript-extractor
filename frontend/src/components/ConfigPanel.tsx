@@ -170,11 +170,11 @@ export function ConfigPanel({
                 <KeyRound size={18} />
               </span>
               <div>
-                <h2 className="text-[15px] font-bold tracking-tight text-slate-900">Conexion con Tavus</h2>
-                <p className="text-[11.5px] text-slate-500">Credenciales procesadas solo en el backend</p>
+                <h2 className="text-[16px] font-bold tracking-tight text-slate-900">Conexion con Tavus</h2>
+                <p className="text-[12.5px] text-slate-500">Credenciales procesadas solo en el backend</p>
               </div>
             </div>
-            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">
               Paso 1
             </span>
           </div>
@@ -189,8 +189,8 @@ export function ConfigPanel({
                       <CheckCircle2 size={21} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[15px] font-bold text-emerald-950">Conexion validada correctamente</h3>
-                      <p className="mt-0.5 text-[12px] leading-relaxed text-emerald-800/70">
+                      <h3 className="text-[16px] font-bold text-emerald-950">Conexion validada correctamente</h3>
+                      <p className="mt-0.5 text-[13px] leading-relaxed text-emerald-800/70">
                         Tavus confirmo la API Key y el PAL. Ya puedes lanzar la sincronizacion.
                       </p>
                     </div>
@@ -209,7 +209,7 @@ export function ConfigPanel({
                       mono={false}
                     />
                   </div>
-                  <div className="relative mt-3 flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-emerald-800/60">
+                  <div className="relative mt-3 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-emerald-800/60">
                     <span>Validada el {formatDate(session.createdAt)}</span>
                     {isAdmin && (
                       <button
@@ -227,23 +227,23 @@ export function ConfigPanel({
                 <div className="rounded-2xl border border-slate-200 p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h3 className="text-[14px] font-bold text-slate-900">Parametros de sincronizacion</h3>
-                      <p className="mt-0.5 text-[11.5px] text-slate-500">
+                      <h3 className="text-[15px] font-bold text-slate-900">Parametros de sincronizacion</h3>
+                      <p className="mt-0.5 text-[12.5px] text-slate-500">
                         Se descubre todo el historial y solo se consulta el detalle de las conversaciones nuevas o
                         modificadas. El resto se lee desde MySQL.
                       </p>
                     </div>
-                    <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-700">
+                    <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-700">
                       Paso 2
                     </span>
                   </div>
 
                   <div className="mt-4">
                     <div className="flex items-center justify-between">
-                      <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                      <label className="text-[12px] font-semibold uppercase tracking-wider text-slate-500">
                         Concurrencia
                       </label>
-                      <span className="text-[10.5px] text-slate-400">
+                      <span className="text-[11.5px] text-slate-400">
                         {concurrency} solicitud{concurrency === 1 ? '' : 'es'} simultanea{concurrency === 1 ? '' : 's'}
                       </span>
                     </div>
@@ -253,7 +253,7 @@ export function ConfigPanel({
                           key={value}
                           type="button"
                           onClick={() => setConcurrency(value)}
-                          className={`h-9 rounded-lg text-[12px] font-bold transition ${
+                          className={`h-9 rounded-lg text-[13px] font-bold transition ${
                             concurrency === value
                               ? 'bg-slate-900 text-white shadow-sm'
                               : 'border border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:text-slate-800'
@@ -263,7 +263,7 @@ export function ConfigPanel({
                         </button>
                       ))}
                     </div>
-                    <p className="mt-2 text-[10.5px] leading-relaxed text-slate-400">
+                    <p className="mt-2 text-[11.5px] leading-relaxed text-slate-400">
                       Mayor concurrencia acelera el proceso. El backend aplica espaciado entre solicitudes y
                       reintentos ante 429 o 5xx.
                     </p>
@@ -274,7 +274,7 @@ export function ConfigPanel({
                       type="button"
                       onClick={handleStart}
                       disabled={starting || job?.running}
-                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 text-[13px] font-semibold text-white shadow-lg shadow-brand-900/15 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 text-[14px] font-semibold text-white shadow-lg shadow-brand-900/15 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {starting || job?.running ? (
                         <Loader2 size={16} className="animate-spin" />
@@ -288,7 +288,7 @@ export function ConfigPanel({
                       type="button"
                       onClick={handleDisconnect}
                       disabled={disconnecting || job?.running}
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-[12px] font-semibold text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-[13px] font-semibold text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
                     >
                       {disconnecting ? <Loader2 size={14} className="animate-spin" /> : <Unplug size={14} />}
                       Desconectar
@@ -296,14 +296,14 @@ export function ConfigPanel({
                   </div>
 
                   {job?.stats && job.stats.total > 0 && (
-                    <p className="mt-3 text-[10.5px] text-slate-400">
+                    <p className="mt-3 text-[11.5px] text-slate-400">
                       Ultimo proceso: {job.stats.newConversations} nuevas, {job.stats.updatedConversations}{' '}
                       actualizadas y {job.stats.skipped} ya estaban al dia. Total almacenado: {job.stats.total}.
                     </p>
                   )}
 
                   {publicConfig?.autoSync?.enabled && (
-                    <div className="mt-3 flex items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3 py-2 text-[10.5px] text-emerald-800">
+                    <div className="mt-3 flex items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3 py-2 text-[11.5px] text-emerald-800">
                       <RefreshCw size={12} className="shrink-0 text-emerald-600" />
                       <span>
                         Sincronizacion automatica activa
@@ -322,8 +322,8 @@ export function ConfigPanel({
                         <ShieldCheck size={16} />
                       </span>
                       <div>
-                        <h3 className="text-[14px] font-bold text-slate-900">Modo consulta</h3>
-                        <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-500">
+                        <h3 className="text-[15px] font-bold text-slate-900">Modo consulta</h3>
+                        <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-500">
                           La conexion con Tavus y las sincronizaciones las gestiona un administrador.
                           Puedes revisar conversaciones, traducir la percepcion y exportar.
                         </p>
@@ -331,7 +331,7 @@ export function ConfigPanel({
                     </div>
 
                     {publicConfig?.autoSync?.enabled && (
-                      <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3 py-2 text-[10.5px] text-emerald-800">
+                      <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3 py-2 text-[11.5px] text-emerald-800">
                         <RefreshCw size={12} className="shrink-0 text-emerald-600" />
                         <span>
                           Sincronizacion automatica activa
@@ -344,7 +344,7 @@ export function ConfigPanel({
                     )}
 
                     {job?.stats && job.stats.total > 0 && (
-                      <p className="mt-3 text-[10.5px] text-slate-400">
+                      <p className="mt-3 text-[11.5px] text-slate-400">
                         Total almacenado: {job.stats.total} conversaciones. Ultima corrida:{' '}
                         {job.stats.newConversations} nuevas y {job.stats.updatedConversations} actualizadas.
                       </p>
@@ -361,10 +361,10 @@ export function ConfigPanel({
                       <Server size={20} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <h3 className="text-[15px] font-bold text-slate-900">
+                      <h3 className="text-[16px] font-bold text-slate-900">
                         Credenciales configuradas en el servidor
                       </h3>
-                      <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-500">
+                      <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-500">
                         La API Key de Tavus vive solo en el backend. No necesitas pegarla en el navegador.
                       </p>
                     </div>
@@ -372,30 +372,30 @@ export function ConfigPanel({
 
                   <div className="relative mt-4 grid gap-2 sm:grid-cols-2">
                     <div className="rounded-xl border border-brand-100 bg-white/80 px-3 py-2.5">
-                      <div className="text-[9px] font-bold uppercase tracking-[0.12em] text-brand-700/50">
+                      <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-brand-700/50">
                         {defaults?.source === 'TAVUS_PERSONA_ID' ? 'PAL / Persona ID' : 'PAL ID'}
                       </div>
-                      <div className="mt-0.5 truncate font-mono text-[10.5px] font-semibold text-slate-700">
+                      <div className="mt-0.5 truncate font-mono text-[11.5px] font-semibold text-slate-700">
                         {defaults?.palId ?? 'Configurado'}
                       </div>
                     </div>
                     <div className="rounded-xl border border-brand-100 bg-white/80 px-3 py-2.5">
-                      <div className="text-[9px] font-bold uppercase tracking-[0.12em] text-brand-700/50">
+                      <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-brand-700/50">
                         Origen
                       </div>
-                      <div className="mt-0.5 text-[10.5px] font-semibold text-slate-700">
+                      <div className="mt-0.5 text-[11.5px] font-semibold text-slate-700">
                         Variables del servidor
                       </div>
                     </div>
                   </div>
 
-                  <div className="relative mt-3 rounded-xl border border-amber-200/70 bg-amber-50/80 px-3 py-2 text-[10px] leading-relaxed text-amber-800">
+                  <div className="relative mt-3 rounded-xl border border-amber-200/70 bg-amber-50/80 px-3 py-2 text-[11px] leading-relaxed text-amber-800">
                     Cualquier usuario con acceso a esta aplicacion podra usar estas credenciales. Mantén el login
                     protegido y comparte cuentas solo con personas autorizadas.
                   </div>
 
                   {publicConfig?.autoSync?.enabled && (
-                    <div className="relative mt-2 flex items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3 py-2 text-[10px] text-emerald-800">
+                    <div className="relative mt-2 flex items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3 py-2 text-[11px] text-emerald-800">
                       <RefreshCw size={11} className="shrink-0 text-emerald-600" />
                       <span>
                         Sincronizacion automatica activa
@@ -412,7 +412,7 @@ export function ConfigPanel({
                       type="button"
                       onClick={handleConnectDefaults}
                       disabled={connectingDefaults}
-                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 text-[13px] font-semibold text-white shadow-lg shadow-brand-900/15 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 text-[14px] font-semibold text-white shadow-lg shadow-brand-900/15 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {connectingDefaults ? (
                         <Loader2 size={16} className="animate-spin" />
@@ -429,7 +429,7 @@ export function ConfigPanel({
                           setManualMode(true);
                           setError(null);
                         }}
-                        className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[11.5px] font-semibold text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
+                        className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-[12.5px] font-semibold text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
                       >
                         <KeyRound size={13} />
                         Usar otras credenciales
@@ -441,11 +441,11 @@ export function ConfigPanel({
                 {error && (
                   <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3">
                     <AlertCircle size={15} className="mt-0.5 shrink-0 text-rose-500" />
-                    <p className="text-[11.5px] leading-relaxed text-rose-700">{error}</p>
+                    <p className="text-[12.5px] leading-relaxed text-rose-700">{error}</p>
                   </div>
                 )}
 
-                <p className="text-center text-[10px] leading-relaxed text-slate-400">
+                <p className="text-center text-[11px] leading-relaxed text-slate-400">
                   Variables: <code className="font-mono">TAVUS_API_KEY</code>,{' '}
                   <code className="font-mono">TAVUS_PAL_ID</code> y opcionales{' '}
                   <code className="font-mono">TAVUS_REPLICA_ID</code> /{' '}
@@ -455,7 +455,7 @@ export function ConfigPanel({
             ) : isAdmin ? (
               <form onSubmit={handleConnect} className="space-y-4">
                 {defaults?.configured && !session && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-100 bg-brand-50/60 px-3.5 py-2.5 text-[10.5px] text-brand-800">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-100 bg-brand-50/60 px-3.5 py-2.5 text-[11.5px] text-brand-800">
                     <span>Hay credenciales configuradas en el servidor.</span>
                     <button
                       type="button"
@@ -471,7 +471,7 @@ export function ConfigPanel({
                 )}
 
                 {session && changing && (
-                  <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-[11.5px] leading-relaxed text-amber-800">
+                  <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-[12.5px] leading-relaxed text-amber-800">
                     <AlertCircle size={15} className="mt-0.5 shrink-0" />
                     <div className="flex-1">
                       Al validar, se cerrara la sesion actual de Tavus. Las transcripciones guardadas en MySQL se
@@ -488,7 +488,7 @@ export function ConfigPanel({
                 )}
 
                 <div>
-                  <label htmlFor="api-key" className="mb-1.5 flex items-center gap-1.5 text-[12px] font-semibold text-slate-700">
+                  <label htmlFor="api-key" className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-slate-700">
                     Tavus API Key
                     <LockKeyhole size={12} className="text-slate-400" />
                   </label>
@@ -502,7 +502,7 @@ export function ConfigPanel({
                       placeholder="Tu API Key de Tavus"
                       autoComplete="off"
                       spellCheck={false}
-                      className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-11 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100"
+                      className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-11 text-[14px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100"
                     />
                     <button
                       type="button"
@@ -513,13 +513,13 @@ export function ConfigPanel({
                       {showKey ? <EyeOff size={15} /> : <Eye size={15} />}
                     </button>
                   </div>
-                  <p className="mt-1.5 text-[10.5px] leading-relaxed text-slate-400">
+                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-slate-400">
                     Se envia al backend por HTTPS y se conserva solo en memoria. No se persiste ni se registra en logs.
                   </p>
                 </div>
 
                 <div>
-                  <label htmlFor="pal-id" className="mb-1.5 flex items-center gap-1.5 text-[12px] font-semibold text-slate-700">
+                  <label htmlFor="pal-id" className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-slate-700">
                     PAL ID
                     <Fingerprint size={12} className="text-slate-400" />
                   </label>
@@ -533,34 +533,34 @@ export function ConfigPanel({
                       placeholder="p22f53b7b4b9"
                       autoComplete="off"
                       spellCheck={false}
-                      className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 font-mono text-[12.5px] text-slate-800 outline-none transition placeholder:font-sans placeholder:text-slate-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100"
+                      className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 font-mono text-[13.5px] text-slate-800 outline-none transition placeholder:font-sans placeholder:text-slate-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100"
                     />
                   </div>
-                  <p className="mt-1.5 text-[10.5px] leading-relaxed text-slate-400">
+                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-slate-400">
                     Usa el <span className="font-semibold text-slate-500">PAL ID</span> (campo{' '}
-                    <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[10px] text-slate-600">pal_id</code>).
-                    No es intercambiable con el <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[10px] text-slate-600">persona_id</code> legado.
+                    <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px] text-slate-600">pal_id</code>).
+                    No es intercambiable con el <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px] text-slate-600">persona_id</code> legado.
                   </p>
                 </div>
 
                 {error && (
                   <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3">
                     <AlertCircle size={15} className="mt-0.5 shrink-0 text-rose-500" />
-                    <p className="text-[11.5px] leading-relaxed text-rose-700">{error}</p>
+                    <p className="text-[12.5px] leading-relaxed text-rose-700">{error}</p>
                   </div>
                 )}
 
                 <button
                   type="submit"
                   disabled={connecting || !apiKey.trim() || !palId.trim()}
-                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-[13px] font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-[14px] font-semibold text-white shadow-lg shadow-slate-900/10 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {connecting ? <Loader2 size={16} className="animate-spin" /> : <ShieldCheck size={16} />}
                   {connecting ? 'Validando con Tavus...' : 'Validar conexion'}
                   {!connecting && <ArrowRight size={15} />}
                 </button>
 
-                <p className="text-center text-[10.5px] text-slate-400">
+                <p className="text-center text-[11.5px] text-slate-400">
                   Se realizan dos lecturas de verificacion: Get PAL y List Conversations (limit=1).
                 </p>
               </form>
@@ -569,16 +569,16 @@ export function ConfigPanel({
                 <div className="flex items-start gap-2.5 rounded-xl border border-amber-200/70 bg-amber-50/80 px-3.5 py-3">
                   <AlertCircle size={15} className="mt-0.5 shrink-0 text-amber-600" />
                   <div>
-                    <div className="text-[11.5px] font-semibold text-amber-900">
+                    <div className="text-[12.5px] font-semibold text-amber-900">
                       Tavus no esta configurado
                     </div>
-                    <p className="mt-0.5 text-[10.5px] leading-relaxed text-amber-800/80">
+                    <p className="mt-0.5 text-[11.5px] leading-relaxed text-amber-800/80">
                       Tu cuenta es de consulta. Un administrador debe conectar Tavus con las
                       credenciales del servidor para que puedas ver las conversaciones.
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-3 text-[10.5px] text-slate-500">
+                <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-3 text-[11.5px] text-slate-500">
                   <ShieldCheck size={14} className="shrink-0 text-slate-400" />
                   Contacta al administrador si necesitas acceso a Tavus.
                 </div>
@@ -591,7 +591,7 @@ export function ConfigPanel({
           <section className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-panel">
             <div className="flex items-center gap-2">
               <Sparkles size={15} className="text-brand-600" />
-              <h3 className="text-[13px] font-bold text-slate-900">Como funciona la extraccion</h3>
+              <h3 className="text-[14px] font-bold text-slate-900">Como funciona la extraccion</h3>
             </div>
             <ol className="mt-4 space-y-4">
               {STEPS.map((step, index) => {
@@ -605,8 +605,8 @@ export function ConfigPanel({
                       <Icon size={14} />
                     </span>
                     <div className="min-w-0 pt-0.5">
-                      <div className="text-[12px] font-semibold text-slate-800">{step.title}</div>
-                      <p className="mt-0.5 text-[10.5px] leading-relaxed text-slate-500">{step.text}</p>
+                      <div className="text-[13px] font-semibold text-slate-800">{step.title}</div>
+                      <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-500">{step.text}</p>
                     </div>
                   </li>
                 );
@@ -618,7 +618,7 @@ export function ConfigPanel({
             <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-brand-500/20 blur-3xl" />
             <div className="relative flex items-center gap-2 text-white">
               <ShieldCheck size={16} className="text-emerald-400" />
-              <h3 className="text-[13px] font-bold">Seguridad por diseno</h3>
+              <h3 className="text-[14px] font-bold">Seguridad por diseno</h3>
             </div>
             <ul className="relative mt-4 space-y-2.5">
               {[
@@ -627,13 +627,13 @@ export function ConfigPanel({
                 'La API Key de Tavus vive solo en memoria del backend.',
                 'Solo lecturas: no se modifica ni elimina nada en Tavus.',
               ].map((item) => (
-                <li key={item} className="flex items-start gap-2 text-[10.5px] leading-relaxed text-slate-400">
+                <li key={item} className="flex items-start gap-2 text-[11.5px] leading-relaxed text-slate-400">
                   <Check size={12} className="mt-0.5 shrink-0 text-emerald-400" />
                   {item}
                 </li>
               ))}
             </ul>
-            <div className="relative mt-4 flex items-center gap-2 border-t border-white/10 pt-3.5 text-[9.5px] uppercase tracking-wider text-slate-500">
+            <div className="relative mt-4 flex items-center gap-2 border-t border-white/10 pt-3.5 text-[11px] uppercase tracking-wider text-slate-500">
               <Database size={11} />
               MySQL
               <span className="text-slate-700">·</span>
@@ -642,7 +642,7 @@ export function ConfigPanel({
           </section>
 
           <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-panel">
-            <h3 className="px-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+            <h3 className="px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
               Documentacion oficial
             </h3>
             <div className="mt-2 space-y-0.5">
@@ -657,7 +657,7 @@ export function ConfigPanel({
                   href={link.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between rounded-lg px-2.5 py-2 text-[11.5px] font-medium text-slate-600 transition hover:bg-slate-50 hover:text-brand-700"
+                  className="group flex items-center justify-between rounded-lg px-2.5 py-2 text-[12.5px] font-medium text-slate-600 transition hover:bg-slate-50 hover:text-brand-700"
                 >
                   {link.label}
                   <ExternalLink size={11} className="text-slate-300 transition group-hover:text-brand-500" />
@@ -674,8 +674,8 @@ export function ConfigPanel({
 function InfoTile({ label, value, mono }: { label: string; value: string; mono: boolean }) {
   return (
     <div className="rounded-xl border border-emerald-100 bg-white/80 px-3 py-2.5">
-      <div className="text-[9px] font-bold uppercase tracking-[0.12em] text-emerald-700/50">{label}</div>
-      <div className={`mt-0.5 truncate text-[11.5px] font-semibold text-slate-800 ${mono ? 'font-mono text-[10.5px]' : ''}`}>
+      <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-700/50">{label}</div>
+      <div className={`mt-0.5 truncate text-[12.5px] font-semibold text-slate-800 ${mono ? 'font-mono text-[11.5px]' : ''}`}>
         {value}
       </div>
     </div>

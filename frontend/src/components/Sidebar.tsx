@@ -77,7 +77,7 @@ export function Sidebar({
       </div>
 
       <div className="relative px-4">
-        <div className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+        <div className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
           Espacio de trabajo
         </div>
         <nav className="space-y-1">
@@ -108,13 +108,13 @@ export function Sidebar({
                   <Icon size={16} strokeWidth={2} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] font-semibold">{item.label}</span>
-                  <span className={`block truncate text-[10.5px] ${active ? 'text-slate-400' : 'text-slate-500'}`}>
+                  <span className="block text-[14px] font-semibold">{item.label}</span>
+                  <span className={`block truncate text-[11.5px] ${active ? 'text-slate-400' : 'text-slate-500'}`}>
                     {item.hint}
                   </span>
                 </span>
                 {item.id === 'conversations' && available > 0 ? (
-                  <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300 ring-1 ring-emerald-400/20">
+                  <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[11px] font-bold text-emerald-300 ring-1 ring-emerald-400/20">
                     {available}
                   </span>
                 ) : active ? (
@@ -134,8 +134,8 @@ export function Sidebar({
               <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-400" />
             </span>
             <div className="min-w-0">
-              <div className="text-[11px] font-semibold text-brand-200">Extrayendo</div>
-              <div className="truncate text-[10px] text-brand-300/70">
+              <div className="text-[12px] font-semibold text-brand-200">Extrayendo</div>
+              <div className="truncate text-[11px] text-brand-300/70">
                 {job?.stats.processed ?? 0} de {job?.stats.total ?? 0} conversaciones
               </div>
             </div>
@@ -144,8 +144,8 @@ export function Sidebar({
           <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2.5">
             <Database size={15} className="text-emerald-400" />
             <div>
-              <div className="text-[11px] font-semibold text-slate-300">Persistencia MySQL</div>
-              <div className="text-[10px] text-slate-500">Solo se sincronizan novedades</div>
+              <div className="text-[12px] font-semibold text-slate-300">Persistencia MySQL</div>
+              <div className="text-[11px] text-slate-500">Solo se sincronizan novedades</div>
             </div>
           </div>
         )}
@@ -153,14 +153,14 @@ export function Sidebar({
 
       <div className="relative mt-auto p-4">
         <div className="mb-2 flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2.5">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 text-[11px] font-bold text-white ring-1 ring-white/10">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 text-[12px] font-bold text-white ring-1 ring-white/10">
             {initials}
           </span>
           <div className="min-w-0 flex-1">
-            <div className="truncate text-[11.5px] font-semibold text-white">{displayName}</div>
-            <div className="truncate text-[9.5px] text-slate-500">{user.email}</div>
+            <div className="truncate text-[12.5px] font-semibold text-white">{displayName}</div>
+            <div className="truncate text-[11px] text-slate-500">{user.email}</div>
             <span
-              className={`mt-1 inline-flex rounded-full px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wider ring-1 ring-inset ${
+              className={`mt-1 inline-flex rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ring-1 ring-inset ${
                 isAdmin
                   ? 'bg-amber-400/10 text-amber-300 ring-amber-400/20'
                   : 'bg-sky-400/10 text-sky-300 ring-sky-400/20'
@@ -195,12 +195,12 @@ export function Sidebar({
           <div className="rounded-xl border border-white/[0.08] bg-white/[0.04] p-3.5">
             <div className="flex items-start justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2.5">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-slate-700 to-slate-800 text-[11px] font-bold text-white ring-1 ring-white/10">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-slate-700 to-slate-800 text-[12px] font-bold text-white ring-1 ring-white/10">
                   {session.pal.palName.slice(0, 2).toUpperCase()}
                 </span>
                 <div className="min-w-0">
-                  <div className="truncate text-[12px] font-semibold text-white">{session.pal.palName}</div>
-                  <div className="truncate font-mono text-[9.5px] text-slate-500">{session.pal.palId}</div>
+                  <div className="truncate text-[13px] font-semibold text-white">{session.pal.palName}</div>
+                  <div className="truncate font-mono text-[11px] text-slate-500">{session.pal.palId}</div>
                 </div>
               </div>
               {isAdmin && (
@@ -215,13 +215,13 @@ export function Sidebar({
                 </button>
               )}
             </div>
-            <div className="mt-3 flex items-center gap-1.5 text-[10px] text-emerald-300/90">
+            <div className="mt-3 flex items-center gap-1.5 text-[11px] text-emerald-300/90">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               API conectada
             </div>
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-white/10 px-3.5 py-3 text-[11px] leading-relaxed text-slate-500">
+          <div className="rounded-xl border border-dashed border-white/10 px-3.5 py-3 text-[12px] leading-relaxed text-slate-500">
             Configura tu API Key y PAL ID para comenzar.
           </div>
         )}

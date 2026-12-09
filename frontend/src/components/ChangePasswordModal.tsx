@@ -76,10 +76,10 @@ export function ChangePasswordModal({ onClose, notify }: ChangePasswordModalProp
             <KeyRound size={19} />
           </span>
           <div>
-            <h2 className="text-[17px] font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-[18px] font-extrabold tracking-tight text-slate-900">
               Cambiar contraseña
             </h2>
-            <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-500">
+            <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-500">
               Actualiza tu acceso personal a la aplicacion.
             </p>
           </div>
@@ -114,7 +114,7 @@ export function ChangePasswordModal({ onClose, notify }: ChangePasswordModalProp
           <button
             type="button"
             onClick={() => setShowPasswords((value) => !value)}
-            className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-slate-500 transition hover:text-slate-700"
+            className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-slate-500 transition hover:text-slate-700"
           >
             {showPasswords ? <EyeOff size={12} /> : <Eye size={12} />}
             {showPasswords ? 'Ocultar contraseñas' : 'Mostrar contraseñas'}
@@ -123,7 +123,7 @@ export function ChangePasswordModal({ onClose, notify }: ChangePasswordModalProp
           {error && (
             <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3">
               <AlertCircle size={15} className="mt-0.5 shrink-0 text-rose-500" />
-              <p className="text-[11.5px] leading-relaxed text-rose-700">{error}</p>
+              <p className="text-[12.5px] leading-relaxed text-rose-700">{error}</p>
             </div>
           )}
 
@@ -132,14 +132,14 @@ export function ChangePasswordModal({ onClose, notify }: ChangePasswordModalProp
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 px-4 text-[12px] font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 px-4 text-[13px] font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={loading || !currentPassword || !newPassword || !confirmPassword}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-[12px] font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-[13px] font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
               {loading ? 'Guardando...' : 'Guardar'}
@@ -168,7 +168,7 @@ function PasswordField({
 }) {
   return (
     <div>
-      <label className="mb-1.5 flex items-center gap-1.5 text-[11.5px] font-semibold text-slate-700">
+      <label className="mb-1.5 flex items-center gap-1.5 text-[12.5px] font-semibold text-slate-700">
         {label}
         <LockKeyhole size={11} className="text-slate-400" />
       </label>
@@ -178,7 +178,7 @@ function PasswordField({
         onChange={(event) => onChange(event.target.value)}
         autoComplete={autoComplete}
         disabled={disabled}
-        className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 text-[12.5px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100 disabled:opacity-60"
+        className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 text-[13.5px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100 disabled:opacity-60"
       />
     </div>
   );

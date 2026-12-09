@@ -13,10 +13,10 @@ export function Logo({ compact = false }: LogoProps) {
       {!compact && (
         <div className="leading-tight">
           <div className="flex items-baseline gap-1.5">
-            <span className="text-[17px] font-bold tracking-tight text-white">Tavus</span>
-            <span className="text-[17px] font-medium tracking-tight text-brand-200">Transcripts</span>
+            <span className="text-[18px] font-bold tracking-tight text-white">Tavus</span>
+            <span className="text-[18px] font-medium tracking-tight text-brand-200">Transcripts</span>
           </div>
-          <div className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+          <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
             Extract &amp; export
           </div>
         </div>

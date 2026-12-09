@@ -178,7 +178,7 @@ export function TranscriptDrawer({ conversationId, onClose, notify }: Transcript
             <div className="flex items-center gap-2">
               {detail && <ExtractionBadge status={detail.extractionStatus} />}
               {detail && <TavusStatusBadge status={detail.status} />}
-              <span className="font-mono text-[9.5px] uppercase tracking-wider text-slate-400">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
                 Visor de conversacion
               </span>
             </div>
@@ -201,11 +201,11 @@ export function TranscriptDrawer({ conversationId, onClose, notify }: Transcript
 
           {detail && (
             <>
-              <h2 className="mt-3 text-[18px] font-bold leading-tight tracking-tight text-slate-900 sm:text-[20px]">
+              <h2 className="mt-3 text-[19px] font-bold leading-tight tracking-tight text-slate-900 sm:text-[21px]">
                 {detail.name}
               </h2>
               <div className="mt-1 flex items-center gap-1.5">
-                <code className="truncate font-mono text-[10px] text-slate-400">{detail.conversationId}</code>
+                <code className="truncate font-mono text-[11px] text-slate-400">{detail.conversationId}</code>
                 <button
                   type="button"
                   onClick={copyId}
@@ -216,7 +216,7 @@ export function TranscriptDrawer({ conversationId, onClose, notify }: Transcript
                 </button>
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10.5px] text-slate-500">
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] text-slate-500">
                 <span className="inline-flex items-center gap-1.5">
                   <Calendar size={12} className="text-slate-400" />
                   {formatDate(detail.createdAt)}
@@ -244,7 +244,7 @@ export function TranscriptDrawer({ conversationId, onClose, notify }: Transcript
                     return (
                       <span
                         key={role}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50/60 px-2 py-0.5 text-[9.5px] font-semibold text-slate-600"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50/60 px-2 py-0.5 text-[11px] font-semibold text-slate-600"
                       >
                         <span className={`h-1.5 w-1.5 rounded-full ${accent.avatar.split(' ')[0]}`} />
                         {accent.name}
@@ -311,12 +311,12 @@ export function TranscriptDrawer({ conversationId, onClose, notify }: Transcript
               <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-rose-50 text-rose-500">
                 <AlertTriangle size={20} />
               </span>
-              <h3 className="mt-3 text-[14px] font-bold text-slate-900">No se pudo cargar el detalle</h3>
-              <p className="mt-1 text-[11px] leading-relaxed text-slate-500">{error}</p>
+              <h3 className="mt-3 text-[15px] font-bold text-slate-900">No se pudo cargar el detalle</h3>
+              <p className="mt-1 text-[12px] leading-relaxed text-slate-500">{error}</p>
               <button
                 type="button"
                 onClick={() => setReloadKey((value) => value + 1)}
-                className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-slate-900 px-3.5 text-[11px] font-semibold text-white transition hover:bg-slate-800"
+                className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-slate-900 px-3.5 text-[12px] font-semibold text-white transition hover:bg-slate-800"
               >
                 <RefreshCw size={12} />
                 Reintentar
@@ -330,7 +330,7 @@ export function TranscriptDrawer({ conversationId, onClose, notify }: Transcript
 
               {detail.turns.length > 0 && (
                 <div className="space-y-4">
-                  <div className="flex items-center gap-2 text-[9.5px] font-bold uppercase tracking-[0.12em] text-slate-400">
+                  <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">
                     <span className="h-px flex-1 bg-slate-200" />
                     Transcripcion cronologica
                     <span className="h-px flex-1 bg-slate-200" />
@@ -340,7 +340,7 @@ export function TranscriptDrawer({ conversationId, onClose, notify }: Transcript
                     <TranscriptBubble key={index} turn={turn} />
                   ))}
 
-                  <div className="flex items-center gap-2 pt-3 text-[9.5px] text-slate-400">
+                  <div className="flex items-center gap-2 pt-3 text-[11px] text-slate-400">
                     <span className="h-px flex-1 bg-slate-200" />
                     Fin de la transcripcion
                     <span className="h-px flex-1 bg-slate-200" />
@@ -369,9 +369,9 @@ export function TranscriptDrawer({ conversationId, onClose, notify }: Transcript
                 <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-slate-50 text-slate-400 ring-1 ring-slate-100">
                   <UserRound size={20} />
                 </span>
-                <h3 className="mt-3 text-[13px] font-bold text-slate-900">Sin datos de cliente</h3>
-                <p className="mt-1 text-[10.5px] leading-relaxed text-slate-500">
-                  No hay una fila con este <span className="font-mono text-[9.5px]">ID conversacion</span> en
+                <h3 className="mt-3 text-[14px] font-bold text-slate-900">Sin datos de cliente</h3>
+                <p className="mt-1 text-[11.5px] leading-relaxed text-slate-500">
+                  No hay una fila con este <span className="font-mono text-[11px]">ID conversacion</span> en
                   las pestanas Enviados o Leads.
                 </p>
               </div>
@@ -382,7 +382,7 @@ export function TranscriptDrawer({ conversationId, onClose, notify }: Transcript
         {detail && activeTab === 'transcript' && (
           <div className="flex-none border-t border-slate-200/80 bg-white px-4 py-3 sm:px-6">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-[9.5px] leading-relaxed text-slate-400">
+              <p className="text-[11px] leading-relaxed text-slate-400">
                 {detail.turns.length > 0
                   ? 'TXT con transcripcion, datos del cliente y analisis de percepcion.'
                   : 'No hay transcripcion disponible para descargar.'}
@@ -392,7 +392,7 @@ export function TranscriptDrawer({ conversationId, onClose, notify }: Transcript
                   type="button"
                   onClick={copyAll}
                   disabled={detail.turns.length === 0}
-                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-40 sm:flex-none"
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 text-[12px] font-semibold text-slate-600 transition hover:bg-slate-50 disabled:opacity-40 sm:flex-none"
                 >
                   {copied ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
                   {copied ? 'Copiado' : 'Copiar todo'}
@@ -401,7 +401,7 @@ export function TranscriptDrawer({ conversationId, onClose, notify }: Transcript
                   type="button"
                   onClick={handleDownload}
                   disabled={detail.turns.length === 0 || downloading}
-                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 text-[11px] font-semibold text-white transition hover:bg-slate-800 disabled:opacity-40 sm:flex-none"
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 text-[12px] font-semibold text-white transition hover:bg-slate-800 disabled:opacity-40 sm:flex-none"
                 >
                   {downloading ? <Loader2 size={13} className="animate-spin" /> : <Download size={13} />}
                   Descargar TXT
@@ -436,7 +436,7 @@ function DrawerTab({
       role="tab"
       aria-selected={active}
       onClick={onClick}
-      className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[10.5px] font-semibold transition ${
+      className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11.5px] font-semibold transition ${
         active
           ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/70'
           : 'text-slate-500 hover:bg-white/50 hover:text-slate-700'
@@ -446,7 +446,7 @@ function DrawerTab({
       {label}
       {typeof count === 'number' && (
         <span
-          className={`rounded-full px-1.5 py-0.5 text-[8.5px] font-bold ${
+          className={`rounded-full px-1.5 py-0.5 text-[9.5px] font-bold ${
             active ? 'bg-slate-100 text-slate-500' : 'bg-slate-200/70 text-slate-500'
           }`}
         >
@@ -550,14 +550,14 @@ function PerceptionPanel({
               <Brain size={17} />
             </span>
             <div>
-              <div className="text-[12px] font-bold text-slate-900">Analisis de percepcion</div>
-              <div className="text-[9.5px] text-slate-500">
+              <div className="text-[13px] font-bold text-slate-900">Analisis de percepcion</div>
+              <div className="text-[11px] text-slate-500">
                 Generado por Tavus/Raven al finalizar la conversacion
               </div>
             </div>
           </div>
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9.5px] font-bold ring-1 ring-inset ${meta.badge}`}
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ring-1 ring-inset ${meta.badge}`}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
             {meta.label}
@@ -572,7 +572,7 @@ function PerceptionPanel({
                   <button
                     type="button"
                     onClick={() => setView('translated')}
-                    className={`rounded-md px-2.5 py-1 text-[10px] font-semibold transition ${
+                    className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${
                       view === 'translated'
                         ? 'bg-white text-slate-900 shadow-sm'
                         : 'text-slate-500 hover:text-slate-700'
@@ -583,7 +583,7 @@ function PerceptionPanel({
                   <button
                     type="button"
                     onClick={() => setView('original')}
-                    className={`rounded-md px-2.5 py-1 text-[10px] font-semibold transition ${
+                    className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${
                       view === 'original'
                         ? 'bg-white text-slate-900 shadow-sm'
                         : 'text-slate-500 hover:text-slate-700'
@@ -592,7 +592,7 @@ function PerceptionPanel({
                     Original
                   </button>
                 </div>
-                <div className="flex min-w-0 items-center gap-1.5 text-[9px] text-slate-400">
+                <div className="flex min-w-0 items-center gap-1.5 text-[10px] text-slate-400">
                   <Languages size={10} className="shrink-0" />
                   <span className="truncate">
                     Traduccion automatica · {translation.provider}
@@ -602,14 +602,14 @@ function PerceptionPanel({
               </>
             ) : (
               <>
-                <span className="text-[9.5px] text-slate-500">
+                <span className="text-[11px] text-slate-500">
                   Analisis original de Tavus
                 </span>
                 <button
                   type="button"
                   onClick={handleTranslate}
                   disabled={translating}
-                  className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-brand-200 bg-white px-2.5 text-[10px] font-semibold text-brand-700 shadow-sm transition hover:bg-brand-50 disabled:opacity-60"
+                  className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-brand-200 bg-white px-2.5 text-[11px] font-semibold text-brand-700 shadow-sm transition hover:bg-brand-50 disabled:opacity-60"
                 >
                   {translating ? <Loader2 size={11} className="animate-spin" /> : <Languages size={11} />}
                   {translating ? 'Traduciendo...' : 'Traducir al espanol'}
@@ -620,7 +620,7 @@ function PerceptionPanel({
         )}
 
         {translationError && (
-          <div className="flex items-start gap-2 border-b border-rose-100 bg-rose-50/80 px-4 py-2.5 text-[10px] leading-relaxed text-rose-700">
+          <div className="flex items-start gap-2 border-b border-rose-100 bg-rose-50/80 px-4 py-2.5 text-[11px] leading-relaxed text-rose-700">
             <AlertTriangle size={12} className="mt-0.5 shrink-0" />
             <span className="flex-1">{translationError}</span>
             <button
@@ -635,7 +635,7 @@ function PerceptionPanel({
         )}
 
         {translating && (
-          <div className="flex items-center gap-2 border-b border-white/80 bg-brand-50/50 px-4 py-2 text-[10px] text-brand-700">
+          <div className="flex items-center gap-2 border-b border-white/80 bg-brand-50/50 px-4 py-2 text-[11px] text-brand-700">
             <Loader2 size={11} className="animate-spin" />
             Traduciendo con Gemini. Puede tardar unos segundos...
           </div>
@@ -644,7 +644,7 @@ function PerceptionPanel({
         <div className="px-4 py-4">
           {perception.status === 'available' && displayedText ? (
             <>
-              <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[9.5px] text-slate-400">
+              <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400">
                 {perception.timestamp && (
                   <span className="flex items-center gap-1.5">
                     <Clock3 size={10} />
@@ -671,16 +671,16 @@ function PerceptionPanel({
                   )}
                 </span>
                 <div>
-                  <div className="text-[11.5px] font-semibold text-slate-800">
+                  <div className="text-[12.5px] font-semibold text-slate-800">
                     {perception.status === 'unavailable'
                       ? 'Tavus no pudo generar el analisis'
                       : 'Esta conversacion no incluye percepcion'}
                   </div>
-                  <p className="mt-1 text-[10.5px] leading-relaxed text-slate-500">
+                  <p className="mt-1 text-[11.5px] leading-relaxed text-slate-500">
                     {perceptionReasonText(perception)}
                   </p>
                   {perception.reason && (
-                    <code className="mt-2 inline-block rounded-md bg-white/80 px-2 py-1 font-mono text-[9px] text-slate-400 ring-1 ring-slate-200/70">
+                    <code className="mt-2 inline-block rounded-md bg-white/80 px-2 py-1 font-mono text-[10px] text-slate-400 ring-1 ring-slate-200/70">
                       {perception.reason}
                     </code>
                   )}
@@ -692,13 +692,13 @@ function PerceptionPanel({
 
         {displayedText && (
           <div className="flex items-center justify-between gap-2 border-t border-white/80 bg-white/60 px-4 py-2.5">
-            <span className="text-[9px] leading-relaxed text-slate-400">
+            <span className="text-[10px] leading-relaxed text-slate-400">
               Puede contener informacion sensible generada por el modelo de percepcion.
             </span>
             <button
               type="button"
               onClick={copyAnalysis}
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-[10px] font-semibold text-slate-600 transition hover:bg-slate-50"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50"
             >
               {copied ? <Check size={11} className="text-emerald-500" /> : <Copy size={11} />}
               {copied
@@ -711,7 +711,7 @@ function PerceptionPanel({
         )}
       </div>
 
-      <p className="px-1 text-[9.5px] leading-relaxed text-slate-400">
+      <p className="px-1 text-[11px] leading-relaxed text-slate-400">
         La percepcion depende de la configuracion del PAL (Raven), la camara y las observaciones
         disponibles. La traduccion se genera con Gemini; solo se envia el texto de percepcion a la
         API de Google.
@@ -730,7 +730,7 @@ function PerceptionContent({ text }: { text: string }) {
     nodes.push(
       <ul key={`list-${key}`} className="space-y-1.5 pl-1">
         {list.map((item, index) => (
-          <li key={index} className="flex gap-2 text-[11.5px] leading-relaxed text-slate-700">
+          <li key={index} className="flex gap-2 text-[12.5px] leading-relaxed text-slate-700">
             <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-400" />
             <span className="transcript-text">{item}</span>
           </li>
@@ -756,7 +756,7 @@ function PerceptionContent({ text }: { text: string }) {
 
     flushList();
     nodes.push(
-      <p key={`p-${key}`} className="transcript-text text-[11.5px] leading-relaxed text-slate-700">
+      <p key={`p-${key}`} className="transcript-text text-[12.5px] leading-relaxed text-slate-700">
         {line}
       </p>,
     );
@@ -793,14 +793,14 @@ function ClientInfoCard({ client }: { client: ClientRecord }) {
             <UserRound size={13} />
           </span>
           <div>
-            <div className="text-[11px] font-bold text-emerald-950">Datos del cliente</div>
-            <div className="text-[9px] text-emerald-700/60">
+            <div className="text-[12px] font-bold text-emerald-950">Datos del cliente</div>
+            <div className="text-[10px] text-emerald-700/60">
               {client.source} · Registro: {client.date ?? 'sin fecha'}
             </div>
           </div>
         </div>
         {client.stage && (
-          <span className="rounded-full bg-white/80 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-700 ring-1 ring-inset ring-emerald-200">
+          <span className="rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 ring-1 ring-inset ring-emerald-200">
             {client.stage}
           </span>
         )}
@@ -825,7 +825,7 @@ function ClientInfoCard({ client }: { client: ClientRecord }) {
 
       <div className="grid gap-2 px-4 pb-4 sm:grid-cols-3">
         <div className="rounded-lg border border-emerald-100 bg-white/80 px-2.5 py-2">
-          <div className="mb-1 flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="mb-1 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
             <FileText size={10} />
             PDF
           </div>
@@ -834,36 +834,36 @@ function ClientInfoCard({ client }: { client: ClientRecord }) {
               href={client.pdfLink}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[10px] font-semibold text-brand-600 underline decoration-brand-200 underline-offset-2"
+              className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-600 underline decoration-brand-200 underline-offset-2"
             >
               Abrir PDF
               <ExternalLink size={9} />
             </a>
           ) : (
-            <span className="block truncate text-[10px] text-slate-600" title={client.pdfFile ?? undefined}>
+            <span className="block truncate text-[11px] text-slate-600" title={client.pdfFile ?? undefined}>
               {client.pdfFile || 'No registrado'}
             </span>
           )}
         </div>
         <div className="rounded-lg border border-emerald-100 bg-white/80 px-2.5 py-2">
-          <div className="mb-1 text-[9px] font-bold uppercase tracking-wider text-slate-400">Envio correo</div>
+          <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Envio correo</div>
           <ClientStatusBadge value={client.emailStatus} />
         </div>
         <div className="rounded-lg border border-emerald-100 bg-white/80 px-2.5 py-2">
-          <div className="mb-1 text-[9px] font-bold uppercase tracking-wider text-slate-400">Envio WhatsApp</div>
+          <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Envio WhatsApp</div>
           <ClientStatusBadge value={client.whatsappStatus} />
         </div>
       </div>
 
       {client.incidents.length > 0 && (
         <div className="border-t border-amber-100 bg-amber-50/60 px-4 py-3">
-          <div className="mb-1.5 flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-wider text-amber-700">
+          <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-700">
             <AlertTriangle size={11} />
             Novedades
           </div>
           <ul className="space-y-1">
             {client.incidents.map((incident, index) => (
-              <li key={index} className="text-[10px] leading-relaxed text-amber-800/80">
+              <li key={index} className="text-[11px] leading-relaxed text-amber-800/80">
                 <span className="font-semibold">{incident.channel ?? 'Canal'}</span>
                 {incident.reason ? ` · ${incident.reason}` : ''}
                 {incident.date ? ` · ${incident.date}` : ''}
@@ -893,16 +893,16 @@ function ClientField({
         <Icon size={12} />
       </span>
       <div className="min-w-0">
-        <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400">{label}</div>
+        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{label}</div>
         {value && href ? (
           <a
             href={href}
-            className="block truncate text-[11px] font-semibold text-slate-700 underline decoration-slate-200 underline-offset-2 hover:text-brand-700"
+            className="block truncate text-[12px] font-semibold text-slate-700 underline decoration-slate-200 underline-offset-2 hover:text-brand-700"
           >
             {value}
           </a>
         ) : (
-          <div className={`truncate text-[11px] font-semibold ${value ? 'text-slate-700' : 'text-slate-300'}`}>
+          <div className={`truncate text-[12px] font-semibold ${value ? 'text-slate-700' : 'text-slate-300'}`}>
             {value || 'No registrado'}
           </div>
         )}
@@ -922,18 +922,18 @@ function TranscriptBubble({ turn }: { turn: TranscriptTurn }) {
     return (
       <div className="rounded-xl border border-dashed border-slate-200 bg-white/60 px-3.5 py-2.5">
         <div className="flex items-center justify-between gap-3">
-          <span className={`inline-flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-wider ${accent.text}`}>
+          <span className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider ${accent.text}`}>
             <Sparkles size={10} />
             {turn.roleLabel}
           </span>
           {timestamp && (
-            <span className="font-mono text-[9px] text-slate-400" title={absolute ?? undefined}>
+            <span className="font-mono text-[10px] text-slate-400" title={absolute ?? undefined}>
               {timestamp}
             </span>
           )}
         </div>
         <p
-          className={`transcript-text mt-1 text-[11px] leading-relaxed ${
+          className={`transcript-text mt-1 text-[12px] leading-relaxed ${
             turn.role === 'tool' ? 'font-mono text-slate-600' : 'text-slate-500'
           }`}
         >
@@ -946,23 +946,23 @@ function TranscriptBubble({ turn }: { turn: TranscriptTurn }) {
   return (
     <div className={`flex items-start gap-2.5 ${isUser ? 'flex-row-reverse' : ''}`}>
       <span
-        className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[9px] font-bold shadow-sm ${accent.avatar}`}
+        className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[10px] font-bold shadow-sm ${accent.avatar}`}
       >
         {turn.role === 'assistant' ? 'AI' : 'U'}
       </span>
       <div className={`flex min-w-0 max-w-[86%] flex-col ${isUser ? 'items-end' : 'items-start'}`}>
         <div className="mb-1 flex items-center gap-2 px-0.5">
-          <span className={`text-[9.5px] font-bold uppercase tracking-wider ${accent.text}`}>
+          <span className={`text-[11px] font-bold uppercase tracking-wider ${accent.text}`}>
             {turn.role === 'assistant' ? 'PAL' : 'Usuario'}
           </span>
           {timestamp && (
-            <span className="font-mono text-[9px] text-slate-400" title={absolute ?? undefined}>
+            <span className="font-mono text-[10px] text-slate-400" title={absolute ?? undefined}>
               {timestamp}
             </span>
           )}
         </div>
         <div
-          className={`transcript-text rounded-2xl border px-3.5 py-2.5 text-[12.5px] leading-relaxed text-slate-700 shadow-sm ${accent.bubble} ${
+          className={`transcript-text rounded-2xl border px-3.5 py-2.5 text-[13.5px] leading-relaxed text-slate-700 shadow-sm ${accent.bubble} ${
             isUser ? 'rounded-tr-md' : 'rounded-tl-md'
           }`}
         >
@@ -1024,11 +1024,11 @@ function EmptyTranscript({ detail }: { detail: ConversationDetail }) {
       <span className={`mx-auto grid h-12 w-12 place-items-center rounded-xl ring-1 ${config.tone}`}>
         <Icon size={21} className={spinning ? 'animate-spin' : ''} />
       </span>
-      <h3 className="mt-3 text-[14px] font-bold tracking-tight text-slate-900">{config.title}</h3>
-      <p className="mt-1 text-[11px] leading-relaxed text-slate-500">{config.text}</p>
+      <h3 className="mt-3 text-[15px] font-bold tracking-tight text-slate-900">{config.title}</h3>
+      <p className="mt-1 text-[12px] leading-relaxed text-slate-500">{config.text}</p>
       <div className="mt-4 rounded-xl bg-slate-50 px-3 py-2 text-left">
-        <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Estado de extraccion</div>
-        <div className="mt-0.5 text-[10.5px] text-slate-600">{detail.error ?? 'Procesado correctamente'}</div>
+        <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Estado de extraccion</div>
+        <div className="mt-0.5 text-[11.5px] text-slate-600">{detail.error ?? 'Procesado correctamente'}</div>
       </div>
     </div>
   );

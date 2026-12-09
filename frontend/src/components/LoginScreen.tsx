@@ -57,18 +57,18 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
         </div>
 
         <div className="relative max-w-md">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-200 ring-1 ring-white/10">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-200 ring-1 ring-white/10">
             <ShieldCheck size={12} />
             Acceso seguro
           </span>
-          <h1 className="mt-5 text-[34px] font-extrabold leading-tight tracking-tight text-white">
+          <h1 className="mt-5 text-[35px] font-extrabold leading-tight tracking-tight text-white">
             Tu historial de conversaciones, siempre disponible.
           </h1>
-          <p className="mt-3 text-[13px] leading-relaxed text-slate-400">
+          <p className="mt-3 text-[14px] leading-relaxed text-slate-400">
             Inicia sesion para revisar las transcripciones, la percepcion de Tavus y los datos de
             clientes desde cualquier lugar.
           </p>
-          <div className="mt-8 grid gap-2.5 text-[11.5px] text-slate-400">
+          <div className="mt-8 grid gap-2.5 text-[12.5px] text-slate-400">
             <span className="flex items-center gap-2">
               <Database size={13} className="text-emerald-400" />
               Sincronizacion incremental guardada en MySQL
@@ -80,7 +80,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
           </div>
         </div>
 
-        <div className="relative text-[10px] uppercase tracking-[0.16em] text-slate-600">
+        <div className="relative text-[11px] uppercase tracking-[0.16em] text-slate-600">
           Tavus Transcripts · Extract &amp; export
         </div>
       </div>
@@ -98,10 +98,10 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
                 <LockKeyhole size={22} />
               </div>
-              <h2 className="mt-4 text-[21px] font-extrabold tracking-tight text-slate-900">
+              <h2 className="mt-4 text-[22px] font-extrabold tracking-tight text-slate-900">
                 Iniciar sesion
               </h2>
-              <p className="mt-1 text-[12px] text-slate-500">
+              <p className="mt-1 text-[13px] text-slate-500">
                 Ingresa con tu correo y contraseña para continuar.
               </p>
             </div>
@@ -110,7 +110,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               <div>
                 <label
                   htmlFor="login-email"
-                  className="mb-1.5 flex items-center gap-1.5 text-[12px] font-semibold text-slate-700"
+                  className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-slate-700"
                 >
                   Correo electronico
                   <Mail size={12} className="text-slate-400" />
@@ -129,7 +129,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
                     autoComplete="email"
                     spellCheck={false}
                     disabled={loading}
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100 disabled:opacity-60"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 text-[14px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100 disabled:opacity-60"
                   />
                 </div>
               </div>
@@ -137,7 +137,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               <div>
                 <label
                   htmlFor="login-password"
-                  className="mb-1.5 flex items-center gap-1.5 text-[12px] font-semibold text-slate-700"
+                  className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-slate-700"
                 >
                   Contraseña
                   <LockKeyhole size={12} className="text-slate-400" />
@@ -155,7 +155,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
                     placeholder="Tu contraseña"
                     autoComplete="current-password"
                     disabled={loading}
-                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-11 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100 disabled:opacity-60"
+                    className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-11 text-[14px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100 disabled:opacity-60"
                   />
                   <button
                     type="button"
@@ -171,26 +171,26 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               {error && (
                 <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3">
                   <AlertCircle size={15} className="mt-0.5 shrink-0 text-rose-500" />
-                  <p className="text-[11.5px] leading-relaxed text-rose-700">{error}</p>
+                  <p className="text-[12.5px] leading-relaxed text-rose-700">{error}</p>
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={loading || !email.trim() || !password}
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 text-[13px] font-semibold text-white shadow-lg shadow-brand-900/15 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 text-[14px] font-semibold text-white shadow-lg shadow-brand-900/15 transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading ? <Loader2 size={16} className="animate-spin" /> : <ArrowRight size={16} />}
                 {loading ? 'Verificando...' : 'Entrar'}
               </button>
             </form>
 
-            <p className="mt-5 text-center text-[10.5px] leading-relaxed text-slate-400">
+            <p className="mt-5 text-center text-[11.5px] leading-relaxed text-slate-400">
               Acceso restringido. Si no tienes cuenta, solicita acceso al administrador.
             </p>
           </div>
 
-          <p className="mt-4 text-center text-[10px] text-slate-400">
+          <p className="mt-4 text-center text-[11px] text-slate-400">
             La sesion se mantiene en este navegador. El token expira automaticamente.
           </p>
         </div>

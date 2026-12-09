@@ -13,7 +13,7 @@ export function ClientStatusBadge({ value }: ClientStatusBadgeProps) {
 
   if (!raw) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-0.5 text-[9.5px] font-semibold text-slate-400 ring-1 ring-inset ring-slate-200">
+      <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-400 ring-1 ring-inset ring-slate-200">
         <Clock3 size={9} />
         Pendiente
       </span>
@@ -22,7 +22,7 @@ export function ClientStatusBadge({ value }: ClientStatusBadgeProps) {
 
   if (isOk) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[9.5px] font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
         <CheckCircle2 size={9} />
         Enviado
       </span>
@@ -31,7 +31,7 @@ export function ClientStatusBadge({ value }: ClientStatusBadgeProps) {
 
   if (isFail) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[9.5px] font-semibold text-rose-700 ring-1 ring-inset ring-rose-200">
+      <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700 ring-1 ring-inset ring-rose-200">
         <XCircle size={9} />
         Fallo
       </span>
@@ -39,7 +39,7 @@ export function ClientStatusBadge({ value }: ClientStatusBadgeProps) {
   }
 
   return (
-    <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[9.5px] font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
+    <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-inset ring-slate-200">
       {raw}
     </span>
   );

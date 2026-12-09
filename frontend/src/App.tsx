@@ -573,7 +573,7 @@ export default function App() {
       <div className="grid min-h-screen place-items-center bg-[#0b1220]">
         <div className="animate-fade-in flex flex-col items-center gap-5">
           <Logo />
-          <div className="flex items-center gap-2 text-[11px] font-medium text-slate-500">
+          <div className="flex items-center gap-2 text-[12px] font-medium text-slate-500">
             <span className="h-1.5 w-1.5 animate-soft-pulse rounded-full bg-brand-400" />
             Restaurando sesion...
           </div>
@@ -668,7 +668,7 @@ export default function App() {
           )}
         </main>
 
-        <footer className="mx-auto flex w-full max-w-[1460px] flex-wrap items-center justify-between gap-2 px-4 pb-5 text-[9.5px] text-slate-400 sm:px-6 lg:px-8">
+        <footer className="mx-auto flex w-full max-w-[1460px] flex-wrap items-center justify-between gap-2 px-4 pb-5 text-[11px] text-slate-400 sm:px-6 lg:px-8">
           <span>Tavus Transcript Extractor · Solo lectura sobre la API v2 de Tavus</span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-1 w-1 rounded-full bg-emerald-400" />

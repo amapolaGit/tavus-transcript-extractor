@@ -39,9 +39,9 @@ export function StatCard({ icon: Icon, label, value, hint, tone, highlight = fal
           <Icon size={15} strokeWidth={2} />
         </span>
       </div>
-      <div className={`mt-3 text-[26px] font-extrabold leading-none tracking-tight ${styles.value}`}>{value}</div>
-      <div className="mt-1.5 text-[11.5px] font-semibold text-slate-700">{label}</div>
-      <div className="mt-0.5 text-[10px] leading-relaxed text-slate-400">{hint}</div>
+      <div className={`mt-3 text-[27px] font-extrabold leading-none tracking-tight ${styles.value}`}>{value}</div>
+      <div className="mt-1.5 text-[12.5px] font-semibold text-slate-700">{label}</div>
+      <div className="mt-0.5 text-[11px] leading-relaxed text-slate-400">{hint}</div>
     </div>
   );
 }

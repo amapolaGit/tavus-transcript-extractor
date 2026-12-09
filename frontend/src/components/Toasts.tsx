@@ -44,9 +44,9 @@ export function Toasts({ toasts, onDismiss }: ToastsProps) {
                 <Icon size={14} />
               </span>
               <div className="min-w-0 pt-0.5">
-                <div className="text-[11.5px] font-bold text-slate-900">{toast.title}</div>
+                <div className="text-[12.5px] font-bold text-slate-900">{toast.title}</div>
                 {toast.message && (
-                  <p className="mt-0.5 text-[10.5px] leading-relaxed text-slate-500">{toast.message}</p>
+                  <p className="mt-0.5 text-[11.5px] leading-relaxed text-slate-500">{toast.message}</p>
                 )}
               </div>
             </div>

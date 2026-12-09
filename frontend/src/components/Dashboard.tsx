@@ -103,16 +103,16 @@ export function Dashboard({
           <div className="bg-grid-faint pointer-events-none absolute inset-0 opacity-60" />
           <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-brand-200/40 blur-3xl" />
           <div className="relative max-w-xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-700 ring-1 ring-brand-200/60">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100/80 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-700 ring-1 ring-brand-200/60">
               <Sparkles size={11} />
               Listo para comenzar
             </span>
-            <h2 className="mt-3 text-[24px] font-extrabold leading-tight tracking-tight text-slate-900 sm:text-[28px]">
+            <h2 className="mt-3 text-[25px] font-extrabold leading-tight tracking-tight text-slate-900 sm:text-[29px]">
               {isAdmin
                 ? `Sincroniza el historial completo de ${session.pal.palName}`
                 : `Historial de ${session.pal.palName}`}
             </h2>
-            <p className="mt-2 max-w-lg text-[12.5px] leading-relaxed text-slate-500">
+            <p className="mt-2 max-w-lg text-[13.5px] leading-relaxed text-slate-500">
               {isAdmin
                 ? 'Se recorreran todas las conversaciones de la cuenta, se filtraran por PAL y se guardara en MySQL solo lo nuevo o actualizado. El proceso corre en el backend y puedes seguir el progreso en vivo.'
                 : 'Aun no hay conversaciones sincronizadas. Un administrador gestiona la sincronizacion; cuando termine, apareceran aqui automaticamente.'}
@@ -124,7 +124,7 @@ export function Dashboard({
                     type="button"
                     onClick={() => void onStart().catch(() => undefined)}
                     disabled={starting}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 text-[13px] font-semibold text-white shadow-lg shadow-brand-900/15 transition hover:bg-brand-700 disabled:opacity-60"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 text-[14px] font-semibold text-white shadow-lg shadow-brand-900/15 transition hover:bg-brand-700 disabled:opacity-60"
                   >
                     {starting ? <Loader2 size={16} className="animate-spin" /> : <Play size={15} />}
                     Iniciar sincronizacion
@@ -133,19 +133,19 @@ export function Dashboard({
                   <button
                     type="button"
                     onClick={onGoConfig}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-[12px] font-semibold text-slate-600 transition hover:bg-slate-50"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-[13px] font-semibold text-slate-600 transition hover:bg-slate-50"
                   >
                     Ajustar concurrencia
                   </button>
                 </>
               ) : (
-                <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-3 text-[11px] text-slate-500">
+                <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-3 text-[12px] text-slate-500">
                   <CheckCircle2 size={14} className="shrink-0 text-emerald-500" />
                   Modo consulta: la sincronizacion la gestiona un administrador.
                 </div>
               )}
             </div>
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] text-slate-400">
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-slate-400">
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 size={11} className="text-emerald-500" />
                 API validada
@@ -232,13 +232,13 @@ export function Dashboard({
               <Layers3 size={16} />
             </span>
             <div>
-              <h2 className="text-[14px] font-bold tracking-tight text-slate-900">Progreso de la extraccion</h2>
-              <p className="text-[10.5px] text-slate-400">{phase.description}</p>
+              <h2 className="text-[15px] font-bold tracking-tight text-slate-900">Progreso de la extraccion</h2>
+              <p className="text-[11.5px] text-slate-400">{phase.description}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold ring-1 ring-inset ${phase.badge}`}
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ring-1 ring-inset ${phase.badge}`}
             >
               <span className={`h-1.5 w-1.5 rounded-full ${phase.dot} ${job.running ? 'animate-soft-pulse' : ''}`} />
               {phase.label}
@@ -259,7 +259,7 @@ export function Dashboard({
             <div>
               {job.phase === 'discovering' ? (
                 <div className="flex items-center gap-2.5">
-                  <span className="text-[31px] font-extrabold leading-none tracking-tight text-slate-900">
+                  <span className="text-[32px] font-extrabold leading-none tracking-tight text-slate-900">
                     Descubriendo
                   </span>
                   <Loader2 size={19} className="mb-1 animate-spin text-brand-500" />
@@ -267,22 +267,22 @@ export function Dashboard({
               ) : (
                 <div className="flex items-baseline gap-1">
                   <span
-                    className={`text-[34px] font-extrabold leading-none tracking-tight ${
+                    className={`text-[35px] font-extrabold leading-none tracking-tight ${
                       job.phase === 'failed' ? 'text-rose-600' : 'text-slate-900'
                     }`}
                   >
                     {stats.percent}%
                   </span>
-                  <span className="text-[12px] font-medium text-slate-400">completado</span>
+                  <span className="text-[13px] font-medium text-slate-400">completado</span>
                 </div>
               )}
-              <p className="mt-1.5 text-[11px] text-slate-500">
+              <p className="mt-1.5 text-[12px] text-slate-500">
                 {job.phase === 'discovering'
                   ? `Pagina ${stats.pagesScanned} · ${numberFormat.format(stats.conversationsScanned)} conversaciones escaneadas`
                   : `${numberFormat.format(stats.processed)} de ${numberFormat.format(stats.total)} conversaciones procesadas`}
               </p>
             </div>
-            <div className="text-right text-[10.5px] text-slate-400">
+            <div className="text-right text-[11.5px] text-slate-400">
               <div>Inicio: {formatDate(job.startedAt)}</div>
               <div className="mt-0.5">Actividad: {formatDate(job.lastActivityAt)}</div>
             </div>
@@ -319,7 +319,7 @@ export function Dashboard({
           </div>
 
           {stats.truncated && (
-            <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[11px] leading-relaxed text-amber-800">
+            <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-[12px] leading-relaxed text-amber-800">
               <AlertTriangle size={14} className="mt-0.5 shrink-0" />
               Se alcanzo el tope de paginas configurado (MAX_PAGES). Es posible que existan conversaciones mas
               antiguas sin descubrir.
@@ -331,8 +331,8 @@ export function Dashboard({
               <div className="flex flex-1 items-start gap-2.5">
                 <AlertTriangle size={15} className="mt-0.5 shrink-0 text-rose-500" />
                 <div>
-                  <div className="text-[11.5px] font-semibold text-rose-800">La extraccion se detuvo</div>
-                  <p className="mt-0.5 text-[10.5px] leading-relaxed text-rose-700/80">{job.error}</p>
+                  <div className="text-[12.5px] font-semibold text-rose-800">La extraccion se detuvo</div>
+                  <p className="mt-0.5 text-[11.5px] leading-relaxed text-rose-700/80">{job.error}</p>
                 </div>
               </div>
               {isAdmin && !job.running && (
@@ -340,7 +340,7 @@ export function Dashboard({
                   type="button"
                   onClick={() => void onStart().catch(() => undefined)}
                   disabled={starting}
-                  className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-3 text-[10.5px] font-semibold text-white transition hover:bg-rose-700 disabled:opacity-60"
+                  className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-3 text-[11.5px] font-semibold text-white transition hover:bg-rose-700 disabled:opacity-60"
                 >
                   {starting ? <Loader2 size={12} className="animate-spin" /> : <RotateCcw size={12} />}
                   Reiniciar extraccion
@@ -353,7 +353,7 @@ export function Dashboard({
             <div className="mt-4 flex flex-col gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 sm:flex-row sm:items-center">
               <div className="flex flex-1 items-center gap-2.5">
                 <CheckCircle2 size={16} className="shrink-0 text-emerald-600" />
-                <p className="text-[11px] leading-relaxed text-emerald-800">
+                <p className="text-[12px] leading-relaxed text-emerald-800">
                   Sincronizacion finalizada. {numberFormat.format(stats.available)} transcripciones listas para
                   revisar y exportar.
                 </p>
@@ -361,7 +361,7 @@ export function Dashboard({
               <button
                 type="button"
                 onClick={onViewAll}
-                className="inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-lg bg-white px-3 text-[10.5px] font-semibold text-emerald-700 ring-1 ring-emerald-200 transition hover:bg-emerald-100/50"
+                className="inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-lg bg-white px-3 text-[11.5px] font-semibold text-emerald-700 ring-1 ring-emerald-200 transition hover:bg-emerald-100/50"
               >
                 Ver conversaciones
                 <ChevronRight size={12} />
@@ -375,15 +375,15 @@ export function Dashboard({
         <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-panel">
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
             <div className="flex items-center gap-2">
-              <h2 className="text-[13px] font-bold text-slate-900">Conversaciones recientes</h2>
-              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[9.5px] font-bold text-slate-500">
+              <h2 className="text-[14px] font-bold text-slate-900">Conversaciones recientes</h2>
+              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-bold text-slate-500">
                 {numberFormat.format(conversations.length)}
               </span>
             </div>
             <button
               type="button"
               onClick={onViewAll}
-              className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-brand-600 transition hover:text-brand-800"
+              className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-brand-600 transition hover:text-brand-800"
             >
               Ver todas
               <ArrowUpRight size={12} />
@@ -395,10 +395,10 @@ export function Dashboard({
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-slate-50 text-slate-300 ring-1 ring-slate-100">
                 <MessagesSquare size={18} />
               </span>
-              <p className="text-[11.5px] font-medium text-slate-500">
+              <p className="text-[12.5px] font-medium text-slate-500">
                 {job.running ? 'Aun no hay conversaciones procesadas.' : 'No se encontraron conversaciones para este PAL.'}
               </p>
-              <p className="text-[10px] text-slate-400">El listado se actualiza automaticamente durante la extraccion.</p>
+              <p className="text-[11px] text-slate-400">El listado se actualiza automaticamente durante la extraccion.</p>
             </div>
           ) : (
             <div className="divide-y divide-slate-100">
@@ -414,10 +414,10 @@ export function Dashboard({
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="truncate text-[11.5px] font-semibold text-slate-800">{conversation.name}</span>
+                      <span className="truncate text-[12.5px] font-semibold text-slate-800">{conversation.name}</span>
                       <TavusStatusBadge status={conversation.status} />
                     </div>
-                    <div className="mt-0.5 flex items-center gap-2 text-[9.5px] text-slate-400">
+                    <div className="mt-0.5 flex items-center gap-2 text-[11px] text-slate-400">
                       <span className="font-mono">{conversation.conversationId}</span>
                       <span>·</span>
                       <span>{formatDate(conversation.createdAt)}</span>
@@ -425,7 +425,7 @@ export function Dashboard({
                   </div>
                   <div className="hidden shrink-0 flex-col items-end gap-1 sm:flex">
                     <ExtractionBadge status={conversation.extractionStatus} />
-                    <span className="text-[9.5px] text-slate-400">
+                    <span className="text-[11px] text-slate-400">
                       {conversation.turnsCount} turnos
                       {conversation.durationSeconds !== null && ` · ${formatElapsed(conversation.durationSeconds)}`}
                     </span>
@@ -440,9 +440,9 @@ export function Dashboard({
         <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-panel">
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
             <div className="flex items-center gap-2">
-              <h2 className="text-[13px] font-bold text-slate-900">Conversaciones con error</h2>
+              <h2 className="text-[14px] font-bold text-slate-900">Conversaciones con error</h2>
               {stats.errors > 0 && (
-                <span className="rounded-md bg-rose-50 px-1.5 py-0.5 text-[9.5px] font-bold text-rose-600 ring-1 ring-rose-100">
+                <span className="rounded-md bg-rose-50 px-1.5 py-0.5 text-[11px] font-bold text-rose-600 ring-1 ring-rose-100">
                   {stats.errors}
                 </span>
               )}
@@ -452,7 +452,7 @@ export function Dashboard({
                 type="button"
                 onClick={() => void onRetry().catch(() => undefined)}
                 disabled={retrying || job.running}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-[10px] font-semibold text-slate-600 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700 disabled:opacity-50"
               >
                 {retrying ? <Loader2 size={11} className="animate-spin" /> : <RefreshCw size={11} />}
                 Reintentar fallidas
@@ -465,8 +465,8 @@ export function Dashboard({
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-500 ring-1 ring-emerald-100">
                 <CheckCircle2 size={18} />
               </span>
-              <p className="text-[11.5px] font-medium text-slate-600">Sin errores por ahora</p>
-              <p className="max-w-[240px] text-[10px] leading-relaxed text-slate-400">
+              <p className="text-[12.5px] font-medium text-slate-600">Sin errores por ahora</p>
+              <p className="max-w-[240px] text-[11px] leading-relaxed text-slate-400">
                 Los fallos individuales no detienen el proceso. Si aparecen, podras reintentarlos sin duplicar
                 conversaciones.
               </p>
@@ -482,18 +482,18 @@ export function Dashboard({
                 >
                   <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[11px] font-semibold text-slate-800">{conversation.name}</div>
-                    <div className="mt-0.5 truncate font-mono text-[9.5px] text-slate-400">
+                    <div className="truncate text-[12px] font-semibold text-slate-800">{conversation.name}</div>
+                    <div className="mt-0.5 truncate font-mono text-[11px] text-slate-400">
                       {conversation.conversationId}
                     </div>
-                    <p className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-rose-700/80">
+                    <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-rose-700/80">
                       {conversation.error ?? 'Error desconocido.'}
                     </p>
                   </div>
                 </button>
               ))}
               {errors.length > 6 && (
-                <div className="px-5 py-2.5 text-[10px] text-slate-400">
+                <div className="px-5 py-2.5 text-[11px] text-slate-400">
                   y {numberFormat.format(errors.length - 6)} mas. Revisa el listado completo.
                 </div>
               )}
@@ -508,8 +508,8 @@ export function Dashboard({
 function ProgressMeta({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-slate-100 bg-slate-50/50 px-3 py-2">
-      <div className="text-[9px] font-bold uppercase tracking-[0.1em] text-slate-400">{label}</div>
-      <div className="mt-0.5 text-[12px] font-bold text-slate-700">{value}</div>
+      <div className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400">{label}</div>
+      <div className="mt-0.5 text-[13px] font-bold text-slate-700">{value}</div>
     </div>
   );
 }
@@ -533,12 +533,12 @@ function OnboardingCard({
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
           <Icon size={24} />
         </div>
-        <h2 className="mt-4 text-[18px] font-bold tracking-tight text-slate-900">{title}</h2>
-        <p className="mx-auto mt-1.5 max-w-xs text-[12px] leading-relaxed text-slate-500">{description}</p>
+        <h2 className="mt-4 text-[19px] font-bold tracking-tight text-slate-900">{title}</h2>
+        <p className="mx-auto mt-1.5 max-w-xs text-[13px] leading-relaxed text-slate-500">{description}</p>
         <button
           type="button"
           onClick={onAction}
-          className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-[12px] font-semibold text-white transition hover:bg-brand-700"
+          className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-[13px] font-semibold text-white transition hover:bg-brand-700"
         >
           {actionLabel}
           <ArrowRight size={14} />

@@ -36,8 +36,8 @@ export function Topbar({
         </button>
 
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-[19px] font-bold tracking-tight text-slate-900 sm:text-[21px]">{title}</h1>
-          <p className="mt-0.5 hidden truncate text-[12px] text-slate-500 sm:block">{subtitle}</p>
+          <h1 className="truncate text-[20px] font-bold tracking-tight text-slate-900 sm:text-[22px]">{title}</h1>
+          <p className="mt-0.5 hidden truncate text-[13px] text-slate-500 sm:block">{subtitle}</p>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
@@ -47,7 +47,7 @@ export function Topbar({
                 type="button"
                 onClick={() => onExport('excel')}
                 disabled={exporting !== null}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[11.5px] font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-60"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700 disabled:opacity-60"
                 title="Exportar todas las transcripciones a Excel"
               >
                 {exporting === 'excel' ? (
@@ -62,7 +62,7 @@ export function Topbar({
                 type="button"
                 onClick={() => onExport('csv')}
                 disabled={exporting !== null}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[11.5px] font-semibold text-slate-700 transition hover:bg-amber-50 hover:text-amber-700 disabled:opacity-60"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-semibold text-slate-700 transition hover:bg-amber-50 hover:text-amber-700 disabled:opacity-60"
                 title="Exportar todas las transcripciones a CSV"
               >
                 {exporting === 'csv' ? (
@@ -79,10 +79,10 @@ export function Topbar({
             <div className="hidden items-center gap-2 rounded-xl border border-emerald-200/70 bg-emerald-50/70 px-3 py-2 sm:flex">
               <Radio size={13} className="text-emerald-600" />
               <div className="leading-tight">
-                <div className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
                   API conectada
                 </div>
-                <div className="max-w-[150px] truncate font-mono text-[9.5px] text-emerald-800/60">
+                <div className="max-w-[150px] truncate font-mono text-[11px] text-emerald-800/60">
                   {session.pal.palId}
                 </div>
               </div>
