@@ -69,12 +69,19 @@ tavus-transcript-extractor/
 │   └── package.json
 ├── docs/
 │   ├── MySQL.md                        # Esquema y sincronizacion incremental
-│   ├── Deployment-Cloud-Run.md         # Guia de despliegue en GCP
+│   ├── Deployment-Cloud-Run.md         # Guia de despliegue con gcloud
 │   ├── CHANGELOG-Auth-MySQL.md         # Respaldo de cambios
 │   ├── Tavus-API.md
 │   └── Google-Sheets.md
+├── deploy/
+│   └── gcp/
+│       ├── DEPLOY-CONSOLE.md           # Guia paso a paso desde la consola + IP/dominio
+│       ├── cloudbuild.yaml             # Construccion de la imagen
+│       ├── env.example                 # Variables para Cloud Run
+│       └── README.md
 ├── Dockerfile
 ├── .dockerignore
+├── .gcloudignore
 ├── .env.example
 └── README.md
 ```
@@ -585,7 +592,17 @@ Formato de error:
 
 ## 15. Despliegue en Google Cloud
 
-Guia completa: [`docs/Deployment-Cloud-Run.md`](docs/Deployment-Cloud-Run.md).
+Guia completa con `gcloud`: [`docs/Deployment-Cloud-Run.md`](docs/Deployment-Cloud-Run.md).
+
+Guia paso a paso desde la consola, con Cloud SQL, secretos, Cloud Run, **IP
+estatica** y dominio:
+[`deploy/gcp/DEPLOY-CONSOLE.md`](deploy/gcp/DEPLOY-CONSOLE.md).
+
+Archivos de despliegue:
+
+- `deploy/gcp/cloudbuild.yaml` — construye y sube la imagen a Artifact Registry.
+- `deploy/gcp/env.example` — variables de entorno para Cloud Run.
+- `deploy/gcp/README.md` — indice de la carpeta.
 
 Resumen:
 
@@ -598,6 +615,11 @@ Resumen:
 5. La app se sincroniza sola con `AUTO_SYNC_ENABLED=true` y
    `AUTO_SYNC_INTERVAL_MINUTES=30`. Si prefieres `min-instances=0`, desactiva el
    temporizador interno y usa Cloud Scheduler llamando a `/api/sync/run`.
+6. Para el dominio con IP estatica: reservar una IP global, crear un Application
+   Load Balancer global con serverless NEG y certificado administrado, apuntar el
+   registro A del dominio a esa IP y restringir el ingress de Cloud Run a
+   **Internal and Cloud Load Balancing**. Detalle en
+   [`deploy/gcp/DEPLOY-CONSOLE.md`](deploy/gcp/DEPLOY-CONSOLE.md).
 
 Cloud Functions es posible, pero Cloud Run es preferible porque sirve el
 frontend, maneja respuestas grandes y mantiene la CPU durante la sincronizacion.
@@ -684,6 +706,8 @@ Documentacion:
 
 - [`docs/MySQL.md`](docs/MySQL.md)
 - [`docs/Deployment-Cloud-Run.md`](docs/Deployment-Cloud-Run.md)
+- [`deploy/gcp/DEPLOY-CONSOLE.md`](deploy/gcp/DEPLOY-CONSOLE.md)
+- [`deploy/gcp/cloudbuild.yaml`](deploy/gcp/cloudbuild.yaml)
 - [`docs/CHANGELOG-Auth-MySQL.md`](docs/CHANGELOG-Auth-MySQL.md)
 - [`docs/Tavus-API.md`](docs/Tavus-API.md)
 - [`docs/Google-Sheets.md`](docs/Google-Sheets.md)

@@ -4,6 +4,11 @@ La opcion recomendada es **Cloud Run**: el backend ya sirve el frontend
 compilado, la API y las exportaciones, y permite trabajos en segundo plano
 mientras la sincronizacion con Tavus avanza.
 
+> **Guia desde la consola:** si prefieres hacerlo todo desde
+> <https://console.cloud.google.com>, con capturas de pasos, IP estatica y
+> dominio, usa [`deploy/gcp/DEPLOY-CONSOLE.md`](../deploy/gcp/DEPLOY-CONSOLE.md).
+> Esta guia es la version con `gcloud`.
+
 > **Importante:** la sincronizacion corre en segundo plano despues de responder
 > `202`. En Cloud Run hay que desplegar con CPU siempre asignada
 > (`--no-cpu-throttling`) y, para este caso de un solo PAL, con
@@ -228,6 +233,28 @@ Para revisar el estado:
 curl -s -H "x-sync-token: $SYNC_TOKEN" "$SERVICE_URL/api/sync/status"
 ```
 
+## 7.1 IP estatica y dominio
+
+Cloud Run no asigna una IP dedicada al servicio. Para apuntar un dominio con una
+IP estatica se usa un **Application Load Balancer externo global** con un
+**serverless NEG**:
+
+1. Reservar una IP externa global estatica en **VPC network → IP addresses**.
+2. Crear un **Application Load Balancer (HTTP/S)** global externo.
+3. Backend: **Serverless network endpoint group** apuntando al servicio de Cloud
+   Run.
+4. Frontend: HTTPS con la IP reservada y un certificado administrado por Google.
+5. En el DNS del dominio, crear un registro **A** hacia la IP estatica.
+6. Esperar la emision del certificado y cambiar el ingress de Cloud Run a
+   **Internal and Cloud Load Balancing**.
+
+El paso a paso con nombres de menu esta en
+[`deploy/gcp/DEPLOY-CONSOLE.md`](../deploy/gcp/DEPLOY-CONSOLE.md), seccion 7.
+
+> Si solo necesitas un dominio y no una IP dedicada, Cloud Run permite
+> **Dominios personalizados** con un CNAME a `ghs.googlehosted.com`. Para una IP
+> propia, usa el load balancer.
+
 ## 8. Crear o cambiar usuarios en produccion
 
 Con la aplicacion desplegada, el administrador puede crear usuarios, cambiar
@@ -301,6 +328,8 @@ Si necesitas Functions, una arquitectura segura es:
 | Sintoma | Causa / solucion |
 | --- | --- |
 | `No se pudo conectar a MySQL` | Revisa `DB_SOCKET_PATH=/cloudsql/PROYECTO:REGION:INSTANCIA`, que `--add-cloudsql-instances` este en el servicio y que la cuenta tenga `roles/cloudsql.client`. |
+| Cloud Run dice que el contenedor no escucho en `8080` | El backend espera MySQL antes de `app.listen`. Busca `[startup]` en los logs: si `socket=no` o `target=127.0.0.1`, falta la conexion a Cloud SQL. Si `DATABASE_URL` esta definido, tiene prioridad sobre `DB_SOCKET_PATH`; quitalo. |
+| `caching_sha2_password` al probar en local | No uses la IP publica. Ejecuta Cloud SQL Auth Proxy en `127.0.0.1:3307` y ajusta `DB_HOST`/`DB_PORT`. En Cloud Run usa `DB_SOCKET_PATH`. |
 | `AUTH_JWT_SECRET es obligatorio` | Falta el secreto en Cloud Run o no se monto en la revision. |
 | Login responde 401 | El usuario no existe o la contraseña no coincide. Revisa `ADMIN_EMAIL`/`ADMIN_PASSWORD` y crea el usuario con el script. |
 | La sincronizacion se queda a medias | Verifica `--no-cpu-throttling`, `--min-instances 1` y que solo haya una instancia (`--max-instances 1`). |

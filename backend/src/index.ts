@@ -9,11 +9,12 @@ import { ApiError } from './errors';
 import { apiRouter, notFoundHandler } from './routes';
 import { sessionStore } from './sessionStore';
 import { jobService } from './jobService';
-import { closeDatabase, initDatabase } from './db';
+import { closeDatabase, describeDatabaseTarget, initDatabase } from './db';
 import { ensureAdminUser } from './auth';
 import { serverTavusConfigured, startServerSync } from './syncService';
 
 const app = express();
+const listenHost = (process.env.HOST || '0.0.0.0').trim() || '0.0.0.0';
 
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
@@ -184,15 +185,46 @@ function startAutoSync(): void {
   console.log(`[auto-sync] activo (${intervalLabel}).`);
 }
 
+function logStartupDiagnostics(): void {
+  const frontendIndex = path.join(frontendDist, 'index.html');
+  const jwtLength = config.auth.jwtSecret.length;
+
+  console.log('[startup] Iniciando Tavus Transcript Extractor');
+  console.log(
+    `[startup] NODE_ENV=${config.isProduction ? 'production' : 'development'} PORT=${config.port} HOST=${listenHost}`,
+  );
+  console.log(
+    `[startup] MySQL target=${describeDatabaseTarget()} socket=${config.db.socketPath ? 'si' : 'no'} ` +
+      `ssl=${config.db.ssl ? 'si' : 'no'} user=${config.db.user || '(vacio)'} db=${config.db.name || '(vacio)'}`,
+  );
+  console.log(
+    `[startup] AUTH_JWT_SECRET=${jwtLength > 0 ? `definido (${jwtLength} chars)` : 'FALTA'}`,
+  );
+  console.log(
+    `[startup] Frontend dist=${frontendIndex} (${existsSync(frontendIndex) ? 'ok' : 'NO ENCONTRADO'})`,
+  );
+  console.log(
+    `[startup] Tavus defaults=${serverTavusConfigured() ? 'configurados' : 'no configurados'}`,
+  );
+}
+
 async function bootstrap(): Promise<void> {
+  logStartupDiagnostics();
   await initDatabase();
+  console.log('[startup] MySQL conectado y esquema verificado.');
   await ensureAdminUser();
 
-  server = app.listen(config.port, () => {
-    console.log(`Tavus Transcript Extractor API en http://localhost:${config.port}`);
+  server = app.listen(config.port, listenHost, () => {
+    console.log(`Tavus Transcript Extractor API escuchando en ${listenHost}:${config.port}`);
     console.log(`Frontend compilado: ${existsSync(path.join(frontendDist, 'index.html')) ? 'si' : 'no'}`);
-    console.log(`MySQL: ${config.db.socketPath || config.db.url ? 'socket/url' : `${config.db.host}:${config.db.port}/${config.db.name}`}`);
+    console.log(
+      `MySQL: ${config.db.socketPath || config.db.url ? 'socket/url' : `${config.db.host}:${config.db.port}/${config.db.name}`}`,
+    );
     startAutoSync();
+  });
+  server.on('error', (error) => {
+    console.error(`[startup] Error del servidor HTTP: ${error.message}`);
+    process.exit(1);
   });
 
   cleanupTimer = setInterval(() => {

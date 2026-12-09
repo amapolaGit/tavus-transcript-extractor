@@ -54,6 +54,10 @@ Backend Express ──► MySQL (usuarios, conversaciones, turnos, percepcion, s
 | `docs/CHANGELOG-Auth-MySQL.md` | Este documento. |
 | `Dockerfile` | Build multi-etapa (backend + frontend) para Cloud Run. |
 | `.dockerignore` / `.gcloudignore` | Excluyen secretos, dependencias y artefactos. |
+| `deploy/gcp/DEPLOY-CONSOLE.md` | Guia paso a paso desde la consola de GCP, con Cloud SQL, secretos, Cloud Run, IP estatica y dominio. |
+| `deploy/gcp/cloudbuild.yaml` | Construye y sube la imagen a Artifact Registry. |
+| `deploy/gcp/env.example` | Plantilla de variables de entorno para Cloud Run. |
+| `deploy/gcp/README.md` | Indice de los archivos de despliegue. |
 
 ### Frontend
 
@@ -284,7 +288,26 @@ Con una base limpia y un stub de Tavus se comprobo:
 - administrador: `400` al intentar quitarse el rol o desactivarse;
 - cambio de contraseña propio y restablecimiento por administrador.
 
-## 11. Pendientes recomendados
+## 11. Despliegue desde consola e IP estatica
+
+- Se agrego `deploy/gcp/DEPLOY-CONSOLE.md` con el flujo completo en la consola:
+  APIs, Cloud SQL, base/usuario, Secret Manager, cuenta de servicio, Artifact
+  Registry, Cloud Run, variables/secretos, CPU y escalado.
+- Se documenta como asignar una **IP estatica** con un Application Load Balancer
+  global y un **serverless NEG**, certificado administrado por Google y registro
+  DNS tipo A.
+- Se documenta el error `caching_sha2_password`: en Cloud Run se usa
+  `DB_SOCKET_PATH`; en local se usa Cloud SQL Auth Proxy. No se recomienda
+  conectar el backend a la IP publica sin TLS.
+- `deploy/gcp/cloudbuild.yaml` permite construir la imagen con:
+  `gcloud builds submit --config deploy/gcp/cloudbuild.yaml --substitutions=... .`
+- El backend ahora escucha explicitamente en `0.0.0.0:PORT` y registra
+  diagnostico de arranque (`[startup]`) con puerto, host, destino de MySQL,
+  presencia de `AUTH_JWT_SECRET` y ruta del frontend compilado.
+- Si MySQL falla al iniciar, el mensaje indica que en Cloud Run se debe usar
+  `DB_SOCKET_PATH` y conectar la instancia, en lugar de `DB_HOST` con IP publica.
+
+## 12. Pendientes recomendados
 
 - Anadir una pantalla de administracion de usuarios (hoy se usa el CLI).
 - Anadir rate limit distribuido si se escala a varias instancias.

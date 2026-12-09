@@ -178,9 +178,16 @@ export async function initDatabase(): Promise<void> {
     await pool.query('SELECT 1');
   } catch (error) {
     const message = error instanceof Error ? error.message : 'error desconocido';
+    const cloudRunHint =
+      config.isProduction && !config.db.socketPath
+        ? ' En Cloud Run agrega la instancia en Connections -> Cloud SQL y define ' +
+          'DB_SOCKET_PATH=/cloudsql/PROYECTO:REGION:INSTANCIA. No uses DB_HOST con la IP publica.'
+        : config.db.socketPath
+          ? ' Revisa que la instancia este conectada en Cloud Run y que la cuenta de servicio tenga Cloud SQL Client.'
+          : '';
     throw new Error(
       `No se pudo conectar a MySQL (${describeTarget()}): ${message}. ` +
-        'Revisa DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME o DATABASE_URL.',
+        `Revisa DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME o DATABASE_URL.${cloudRunHint}`,
     );
   }
 
@@ -198,8 +205,12 @@ export async function closeDatabase(): Promise<void> {
   await current.end();
 }
 
-function describeTarget(): string {
+export function describeDatabaseTarget(): string {
   if (config.db.url) return 'DATABASE_URL';
   if (config.db.socketPath) return `socket ${config.db.socketPath}`;
   return `${config.db.host}:${config.db.port}/${config.db.name}`;
+}
+
+function describeTarget(): string {
+  return describeDatabaseTarget();
 }
