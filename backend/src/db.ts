@@ -116,11 +116,16 @@ function buildPoolOptions(): PoolOptions {
     supportBigNumbers: true,
     bigNumberStrings: false,
     connectTimeout: 10_000,
+    
   };
-
+  
   if (config.db.ssl) {
-    base.ssl = { minVersion: 'TLSv1.2' };
-  }
+  base.ssl = {
+    minVersion: 'TLSv1.2',
+  };
+} else if (!config.isProduction) {
+  base.allowPublicKeyRetrieval = true;
+}
 
   if (config.db.url) {
     const url = new URL(config.db.url);

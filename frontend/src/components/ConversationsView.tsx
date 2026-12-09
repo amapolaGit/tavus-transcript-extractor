@@ -123,14 +123,14 @@ export function ConversationsView({
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
             <MessagesSquare size={24} />
           </div>
-          <h2 className="mt-4 text-[18px] font-bold tracking-tight text-slate-900">Sin conexion activa</h2>
-          <p className="mx-auto mt-1.5 max-w-xs text-[12px] leading-relaxed text-slate-500">
+          <h2 className="mt-4 text-[20px] font-bold tracking-tight text-slate-900">Sin conexion activa</h2>
+          <p className="mx-auto mt-1.5 max-w-xs text-[13px] leading-relaxed text-slate-500">
             Valida tu API Key y PAL ID para descubrir y visualizar las conversaciones historicas.
           </p>
           <button
             type="button"
             onClick={onGoConfig}
-            className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-[12px] font-semibold text-white transition hover:bg-brand-700"
+            className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-[13px] font-semibold text-white transition hover:bg-brand-700"
           >
             Ir a configuracion
             <ArrowRight size={14} />
@@ -147,10 +147,10 @@ export function ConversationsView({
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
             <Sparkles size={24} />
           </div>
-          <h2 className="mt-4 text-[18px] font-bold tracking-tight text-slate-900">
+          <h2 className="mt-4 text-[20px] font-bold tracking-tight text-slate-900">
             {isAdmin ? 'Aun no hay extraccion' : 'Aun no hay conversaciones'}
           </h2>
-          <p className="mx-auto mt-1.5 max-w-xs text-[12px] leading-relaxed text-slate-500">
+          <p className="mx-auto mt-1.5 max-w-xs text-[13px] leading-relaxed text-slate-500">
             {isAdmin
               ? 'Inicia el proceso para descubrir todas las conversaciones del PAL y recuperar sus transcripciones.'
               : 'Un administrador debe ejecutar la sincronizacion. Cuando termine, las conversaciones apareceran aqui automaticamente.'}
@@ -160,7 +160,7 @@ export function ConversationsView({
               type="button"
               onClick={() => void onStart().catch(() => undefined)}
               disabled={starting}
-              className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-[12px] font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60"
+              className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-[13px] font-semibold text-white transition hover:bg-brand-700 disabled:opacity-60"
             >
               {starting ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
               Iniciar sincronizacion
@@ -177,12 +177,12 @@ export function ConversationsView({
         <div className="flex flex-col gap-3 border-b border-slate-100 px-4 py-4 sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <h2 className="text-[14px] font-bold tracking-tight text-slate-900">Listado de conversaciones</h2>
-              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[9.5px] font-bold text-slate-500">
+              <h2 className="text-[16px] font-bold tracking-tight text-slate-900">Listado de conversaciones</h2>
+              <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500">
                 {filtered.length}
               </span>
               {job.running && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[9.5px] font-semibold text-brand-700 ring-1 ring-brand-100">
+                <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[10.5px] font-semibold text-brand-700 ring-1 ring-brand-100">
                   <span className="h-1 w-1 animate-soft-pulse rounded-full bg-brand-500" />
                   Actualizando
                 </span>
@@ -206,7 +206,7 @@ export function ConversationsView({
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Buscar por nombre, ID o cliente..."
-                className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50/60 pl-9 pr-3 text-[11.5px] text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-brand-300 focus:bg-white focus:ring-2 focus:ring-brand-100"
+                className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50/60 pl-9 pr-3 text-[13px] text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-brand-300 focus:bg-white focus:ring-2 focus:ring-brand-100"
               />
             </div>
 
@@ -221,7 +221,7 @@ export function ConversationsView({
                     key={item.id}
                     type="button"
                     onClick={() => setFilter(item.id)}
-                    className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-semibold transition ${
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-semibold transition ${
                       active
                         ? 'bg-slate-900 text-white shadow-sm'
                         : 'border border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:text-slate-700'
@@ -238,9 +238,9 @@ export function ConversationsView({
 
         {/* Tabla escritorio */}
         <div className="hidden overflow-x-auto md:block">
-          <table className="w-full min-w-[980px] border-collapse text-left">
+          <table className="w-full min-w-[1080px] border-collapse text-left">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-50/50 text-[9.5px] font-bold uppercase tracking-[0.08em] text-slate-400">
+              <tr className="border-b border-slate-100 bg-slate-50/50 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400">
                 <th className="px-5 py-2.5">Conversacion</th>
                 <th className="px-3 py-2.5">Cliente</th>
                 <th className="px-3 py-2.5">Fecha</th>
@@ -265,57 +265,57 @@ export function ConversationsView({
                   tabIndex={0}
                   className="group cursor-pointer transition hover:bg-slate-50/70 focus:bg-slate-50/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-300"
                 >
-                  <td className="max-w-[280px] px-5 py-3">
+                  <td className="max-w-[300px] px-5 py-3.5">
                     <div className="flex items-center gap-2.5">
                       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-50 text-slate-400 ring-1 ring-slate-100 transition group-hover:bg-brand-50 group-hover:text-brand-500 group-hover:ring-brand-100">
                         <MessagesSquare size={13} />
                       </span>
                       <div className="min-w-0">
                         <div className="flex min-w-0 items-center gap-1.5">
-                          <span className="truncate text-[11.5px] font-semibold text-slate-800">{conversation.name}</span>
+                          <span className="truncate text-[13px] font-semibold text-slate-800">{conversation.name}</span>
                           {conversation.perception.status === 'available' && (
                             <Brain size={11} className="shrink-0 text-violet-500" aria-label="Percepcion disponible" />
                           )}
                         </div>
-                        <div className="mt-0.5 truncate font-mono text-[9.5px] text-slate-400">
+                        <div className="mt-0.5 truncate font-mono text-[11px] text-slate-400">
                           {conversation.conversationId}
                         </div>
                       </div>
                     </div>
                   </td>
-                  <td className="max-w-[190px] px-3 py-3">
+                  <td className="max-w-[210px] px-3 py-3.5">
                     {conversation.client ? (
                       <div className="min-w-0">
-                        <div className="truncate text-[11px] font-semibold text-slate-700">
+                        <div className="truncate text-[12.5px] font-semibold text-slate-700">
                           {conversation.client.name || conversation.client.company || 'Cliente registrado'}
                         </div>
-                        <div className="truncate text-[9.5px] text-slate-400">
+                        <div className="truncate text-[11px] text-slate-400">
                           {[conversation.client.company, conversation.client.email]
                             .filter(Boolean)
                             .join(' · ') || conversation.client.source}
                         </div>
                       </div>
                     ) : (
-                      <span className="text-[10px] text-slate-300">—</span>
+                      <span className="text-[11px] text-slate-300">—</span>
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-3 py-3 text-[10.5px] text-slate-500">
+                  <td className="whitespace-nowrap px-3 py-3.5 text-[12px] text-slate-500">
                     {formatDate(conversation.createdAt)}
                   </td>
-                  <td className="px-3 py-3">
-                    <TavusStatusBadge status={conversation.status} />
+                  <td className="px-3 py-3.5">
+                    <TavusStatusBadge status={conversation.status} size="md" />
                   </td>
-                  <td className="px-3 py-3">
-                    <ExtractionBadge status={conversation.extractionStatus} />
+                  <td className="px-3 py-3.5">
+                    <ExtractionBadge status={conversation.extractionStatus} size="md" />
                   </td>
-                  <td className="px-3 py-3 text-center text-[11px] font-semibold text-slate-600">
+                  <td className="px-3 py-3.5 text-center text-[12.5px] font-semibold text-slate-600">
                     {conversation.turnsCount}
                   </td>
-                  <td className="whitespace-nowrap px-3 py-3 text-[10.5px] text-slate-500">
+                  <td className="whitespace-nowrap px-3 py-3.5 text-[12px] text-slate-500">
                     {formatDuration(conversation.durationSeconds)}
                   </td>
-                  <td className="px-4 py-3 text-right">
-                    <span className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold text-slate-500 transition group-hover:bg-white group-hover:text-brand-700 group-hover:ring-1 group-hover:ring-slate-200">
+                  <td className="px-4 py-3.5 text-right">
+                    <span className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-semibold text-slate-500 transition group-hover:bg-white group-hover:text-brand-700 group-hover:ring-1 group-hover:ring-slate-200">
                       {conversation.hasTranscript ? 'Detalles' : 'Ver detalle'}
                       <ChevronRight size={11} />
                     </span>
@@ -337,9 +337,9 @@ export function ConversationsView({
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="truncate text-[12px] font-semibold text-slate-800">{conversation.name}</div>
+                  <div className="truncate text-[13px] font-semibold text-slate-800">{conversation.name}</div>
                   <div className="mt-0.5 flex items-center gap-1.5">
-                    <span className="truncate font-mono text-[9.5px] text-slate-400">
+                    <span className="truncate font-mono text-[11px] text-slate-400">
                       {conversation.conversationId}
                     </span>
                     {conversation.perception.status === 'available' && (
@@ -347,7 +347,7 @@ export function ConversationsView({
                     )}
                   </div>
                   {conversation.client && (
-                    <div className="mt-0.5 truncate text-[9.5px] font-medium text-emerald-600">
+                    <div className="mt-0.5 truncate text-[11px] font-medium text-emerald-600">
                       {conversation.client.name || conversation.client.company || 'Cliente registrado'}
                       {conversation.client.company && conversation.client.name
                         ? ` · ${conversation.client.company}`
@@ -355,12 +355,12 @@ export function ConversationsView({
                     </div>
                   )}
                 </div>
-                <ExtractionBadge status={conversation.extractionStatus} />
+                <ExtractionBadge status={conversation.extractionStatus} size="md" />
               </div>
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[9.5px] text-slate-400">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-slate-400">
                 <span>{formatDate(conversation.createdAt)}</span>
                 <span>·</span>
-                <TavusStatusBadge status={conversation.status} />
+                <TavusStatusBadge status={conversation.status} size="md" />
                 <span>·</span>
                 <span>{conversation.turnsCount} turnos</span>
                 {conversation.durationSeconds !== null && <span>· {formatDuration(conversation.durationSeconds)}</span>}
@@ -374,20 +374,20 @@ export function ConversationsView({
             {job.running && conversations.length === 0 ? (
               <>
                 <Loader2 size={20} className="animate-spin text-brand-400" />
-                <p className="text-[11.5px] font-medium text-slate-500">Procesando conversaciones...</p>
-                <p className="text-[10px] text-slate-400">El listado aparecera a medida que avance la extraccion.</p>
+                <p className="text-[12.5px] font-medium text-slate-500">Procesando conversaciones...</p>
+                <p className="text-[11px] text-slate-400">El listado aparecera a medida que avance la extraccion.</p>
               </>
             ) : (
               <>
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-slate-50 text-slate-300 ring-1 ring-slate-100">
                   <Inbox size={20} />
                 </span>
-                <p className="text-[11.5px] font-medium text-slate-500">
+                <p className="text-[12.5px] font-medium text-slate-500">
                   {search || filter !== 'all'
                     ? 'Ningun resultado coincide con el filtro.'
                     : 'No se encontraron conversaciones para este PAL.'}
                 </p>
-                <p className="text-[10px] text-slate-400">
+                <p className="text-[11px] text-slate-400">
                   {search || filter !== 'all'
                     ? 'Prueba con otro termino o cambia el filtro de estado.'
                     : 'Verifica que el PAL ID sea correcto y que la cuenta tenga conversaciones.'}
@@ -399,7 +399,7 @@ export function ConversationsView({
 
         {filtered.length > PAGE_SIZE && (
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-4 py-3 sm:px-5">
-            <div className="text-[10.5px] text-slate-400">
+            <div className="text-[11.5px] text-slate-400">
               Mostrando {(safePage - 1) * PAGE_SIZE + 1}-{Math.min(safePage * PAGE_SIZE, filtered.length)} de{' '}
               {filtered.length}
             </div>
@@ -408,19 +408,19 @@ export function ConversationsView({
                 type="button"
                 onClick={() => setPage((value) => Math.max(1, value - 1))}
                 disabled={safePage <= 1}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 px-2.5 text-[10.5px] font-semibold text-slate-500 transition hover:bg-slate-50 disabled:opacity-40"
+                className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 px-2.5 text-[11.5px] font-semibold text-slate-500 transition hover:bg-slate-50 disabled:opacity-40"
               >
                 <ChevronLeft size={12} />
                 Anterior
               </button>
-              <span className="px-1 text-[10.5px] font-semibold text-slate-600">
+              <span className="px-1 text-[11.5px] font-semibold text-slate-600">
                 {safePage} / {totalPages}
               </span>
               <button
                 type="button"
                 onClick={() => setPage((value) => Math.min(totalPages, value + 1))}
                 disabled={safePage >= totalPages}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 px-2.5 text-[10.5px] font-semibold text-slate-500 transition hover:bg-slate-50 disabled:opacity-40"
+                className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 px-2.5 text-[11.5px] font-semibold text-slate-500 transition hover:bg-slate-50 disabled:opacity-40"
               >
                 Siguiente
                 <ChevronRight size={12} />
@@ -430,7 +430,7 @@ export function ConversationsView({
         )}
       </section>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-[10px] text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-slate-400">
         <span className="inline-flex items-center gap-1.5">
           <Download size={11} />
           Exporta todas las transcripciones desde la barra superior (Excel / CSV).
