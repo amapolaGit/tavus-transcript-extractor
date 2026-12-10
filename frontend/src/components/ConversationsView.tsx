@@ -123,18 +123,24 @@ export function ConversationsView({
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
             <MessagesSquare size={24} />
           </div>
-          <h2 className="mt-4 text-[20px] font-bold tracking-tight text-slate-900">Sin conexion activa</h2>
+          <h2 className="mt-4 text-[20px] font-bold tracking-tight text-slate-900">
+            {isAdmin ? 'Sin conexión activa' : 'Sin conexión con Tavus'}
+          </h2>
           <p className="mx-auto mt-1.5 max-w-xs text-[13px] leading-relaxed text-slate-500">
-            Valida tu API Key y PAL ID para descubrir y visualizar las conversaciones historicas.
+            {isAdmin
+              ? 'Valida tu API Key y PAL ID para descubrir y visualizar las conversaciones históricas.'
+              : 'Un administrador debe conectar Tavus para habilitar el historial de conversaciones.'}
           </p>
-          <button
-            type="button"
-            onClick={onGoConfig}
-            className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-[13px] font-semibold text-white transition hover:bg-brand-700"
-          >
-            Ir a configuracion
-            <ArrowRight size={14} />
-          </button>
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={onGoConfig}
+              className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-[13px] font-semibold text-white transition hover:bg-brand-700"
+            >
+              Ir a configuración
+              <ArrowRight size={14} />
+            </button>
+          )}
         </div>
       </div>
     );

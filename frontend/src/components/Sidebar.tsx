@@ -1,9 +1,9 @@
 import {
   ChevronRight,
-  Database,
   KeyRound,
   LayoutDashboard,
   LogOut,
+  Menu,
   MessagesSquare,
   Settings2,
   Unplug,
@@ -25,19 +25,35 @@ interface SidebarProps {
   onDisconnect: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
+  collapsed: boolean;
+  onToggleCollapse: () => void;
 }
 
-const NAV_ITEMS: Array<{
+interface NavItem {
   id: View;
   label: string;
-  hint: string;
   icon: typeof Settings2;
-}> = [
-  { id: 'config', label: 'Configuracion', hint: 'Conexion con Tavus', icon: Settings2 },
-  { id: 'dashboard', label: 'Panel', hint: 'Progreso y metricas', icon: LayoutDashboard },
-  { id: 'conversations', label: 'Conversaciones', hint: 'Transcripciones', icon: MessagesSquare },
-  { id: 'clients', label: 'Base de clientes', hint: 'Google Sheets', icon: Users },
-  { id: 'users', label: 'Usuarios', hint: 'Accesos y roles', icon: UserCog },
+}
+
+const NAV_SECTIONS: Array<{ label: string; items: NavItem[] }> = [
+  {
+    label: 'Centralita',
+    items: [
+      { id: 'dashboard', label: 'Panel', icon: LayoutDashboard },
+      { id: 'conversations', label: 'Conversaciones', icon: MessagesSquare },
+    ],
+  },
+  {
+    label: 'Datos',
+    items: [{ id: 'clients', label: 'Base de clientes', icon: Users }],
+  },
+  {
+    label: 'Administración',
+    items: [
+      { id: 'users', label: 'Usuarios y roles', icon: UserCog },
+      { id: 'config', label: 'Configuración', icon: Settings2 },
+    ],
+  },
 ];
 
 export function Sidebar({
@@ -51,163 +67,142 @@ export function Sidebar({
   onDisconnect,
   mobileOpen,
   onCloseMobile,
+  collapsed,
+  onToggleCollapse,
 }: SidebarProps) {
   const available = job?.stats.available ?? 0;
   const running = job?.running ?? false;
   const isAdmin = user.role === 'admin';
-  const navItems = NAV_ITEMS.filter((item) => item.id !== 'users' || isAdmin);
+  const sections = NAV_SECTIONS.map((section) => ({
+    ...section,
+    items: section.items.filter((item) => {
+      if (item.id === 'users' || item.id === 'config') return isAdmin;
+      return true;
+    }),
+  })).filter((section) => section.items.length > 0);
   const displayName = user.name || user.email;
   const initials = displayName.slice(0, 2).toUpperCase();
 
-  const content = (
-    <div className="relative flex h-full flex-col overflow-hidden bg-[#0b1220]">
-      <div className="pointer-events-none absolute -left-20 -top-24 h-64 w-64 rounded-full bg-brand-600/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-28 -right-24 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl" />
-
-      <div className="relative flex items-center justify-between px-6 pb-7 pt-7">
-        <Logo />
+  const content = (isCollapsed: boolean) => (
+    <div className="relative flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-white">
+      <div
+        className={`flex min-h-[90px] shrink-0 items-center gap-2 px-4 pb-3 pt-4 ${
+          isCollapsed ? 'justify-center px-2' : 'justify-between'
+        }`}
+      >
+        {!isCollapsed && <Logo />}
         <button
           type="button"
           onClick={onCloseMobile}
-          className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 transition hover:bg-white/5 hover:text-white lg:hidden"
-          aria-label="Cerrar menu"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#c7d5e2] bg-white text-brand-800 transition hover:bg-[#f8fafc] lg:hidden"
+          aria-label="Cerrar menú"
         >
-          <X size={18} />
+          <X size={18} strokeWidth={1.75} />
+        </button>
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          className="hidden h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#c7d5e2] bg-white text-brand-800 transition hover:bg-[#f8fafc] lg:grid"
+          aria-label={isCollapsed ? 'Expandir menú' : 'Contraer menú'}
+          aria-expanded={!isCollapsed}
+        >
+          <Menu size={18} strokeWidth={1.75} />
         </button>
       </div>
 
-      <div className="relative px-4">
-        <div className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-          Espacio de trabajo
-        </div>
-        <nav className="space-y-1">
-          {navItems.map((item) => {
-            const active = view === item.id;
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  onNavigate(item.id);
-                  onCloseMobile();
-                }}
-                className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition ${
-                  active
-                    ? 'bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] ring-1 ring-white/10'
-                    : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-200'
-                }`}
-              >
-                <span
-                  className={`grid h-8 w-8 place-items-center rounded-lg transition ${
-                    active
-                      ? 'bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-950/40'
-                      : 'bg-white/[0.04] text-slate-400 group-hover:text-slate-200'
-                  }`}
-                >
-                  <Icon size={16} strokeWidth={2} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[14px] font-semibold">{item.label}</span>
-                  <span className={`block truncate text-[11.5px] ${active ? 'text-slate-400' : 'text-slate-500'}`}>
-                    {item.hint}
-                  </span>
-                </span>
-                {item.id === 'conversations' && available > 0 ? (
-                  <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[11px] font-bold text-emerald-300 ring-1 ring-emerald-400/20">
-                    {available}
-                  </span>
-                ) : active ? (
-                  <ChevronRight size={14} className="text-slate-500" />
-                ) : null}
-              </button>
-            );
-          })}
-        </nav>
-      </div>
+      <div className="mx-4 h-px bg-[#edf1f5]" />
 
-      <div className="relative mt-6 px-4">
-        {running ? (
-          <div className="flex items-center gap-2.5 rounded-xl border border-brand-400/20 bg-brand-500/10 px-3 py-2.5">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-400" />
+      <nav className="min-h-0 flex-1 overflow-y-auto px-2 py-2" aria-label="Navegación principal">
+        {sections.map((section) => (
+          <div key={section.label} className="mb-1">
+            {!isCollapsed && (
+              <p className="px-3 pb-1 pt-2.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[#33506f]">
+                {section.label}
+              </p>
+            )}
+            <ul className="space-y-0.5">
+              {section.items.map((item) => {
+                const active = view === item.id;
+                const Icon = item.icon;
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onNavigate(item.id);
+                        onCloseMobile();
+                      }}
+                      title={isCollapsed ? item.label : undefined}
+                      aria-current={active ? 'page' : undefined}
+                      className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left text-[14px] transition ${
+                        active
+                          ? 'bg-brand-400 font-bold text-brand-900'
+                          : 'font-normal text-brand-800 hover:bg-[#f8fafc]'
+                      } ${isCollapsed ? 'justify-center px-1.5' : ''}`}
+                    >
+                      <Icon
+                        size={20}
+                        strokeWidth={1.75}
+                        className={`shrink-0 ${active ? 'text-brand-900' : 'text-brand-800'}`}
+                      />
+                      {!isCollapsed && <span className="min-w-0 flex-1 truncate">{item.label}</span>}
+                      {!isCollapsed && item.id === 'conversations' && available > 0 ? (
+                        <span className="grid h-6 min-w-6 shrink-0 place-items-center rounded-full bg-[#fff2d9] px-1.5 text-[12px] font-bold text-[#8a5300]">
+                          {available}
+                        </span>
+                      ) : !isCollapsed && active ? (
+                        <ChevronRight size={15} className="shrink-0 text-brand-900/70" />
+                      ) : null}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <div className={`mt-auto shrink-0 space-y-2.5 ${isCollapsed ? 'p-2' : 'p-3'}`}>
+        {running && (
+          <div
+            className={`flex items-center gap-2.5 rounded-xl border border-brand-200 bg-brand-100 px-3 py-2.5 ${
+              isCollapsed ? 'justify-center px-2' : ''
+            }`}
+          >
+            <span className="relative flex h-2 w-2 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-70" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
             </span>
-            <div className="min-w-0">
-              <div className="text-[12px] font-semibold text-brand-200">Extrayendo</div>
-              <div className="truncate text-[11px] text-brand-300/70">
-                {job?.stats.processed ?? 0} de {job?.stats.total ?? 0} conversaciones
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2.5">
-            <Database size={15} className="text-emerald-400" />
-            <div>
-              <div className="text-[12px] font-semibold text-slate-300">Persistencia MySQL</div>
-              <div className="text-[11px] text-slate-500">Solo se sincronizan novedades</div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="relative mt-auto p-4">
-        <div className="mb-2 flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2.5">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 text-[12px] font-bold text-white ring-1 ring-white/10">
-            {initials}
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-[12.5px] font-semibold text-white">{displayName}</div>
-            <div className="truncate text-[11px] text-slate-500">{user.email}</div>
-            <span
-              className={`mt-1 inline-flex rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider ring-1 ring-inset ${
-                isAdmin
-                  ? 'bg-amber-400/10 text-amber-300 ring-amber-400/20'
-                  : 'bg-sky-400/10 text-sky-300 ring-sky-400/20'
-              }`}
-            >
-              {isAdmin ? 'Administrador' : 'Usuario'}
-            </span>
-          </div>
-          <div className="flex shrink-0 flex-col gap-1">
-            <button
-              type="button"
-              onClick={onChangePassword}
-              className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 transition hover:bg-white/5 hover:text-slate-200"
-              title="Cambiar mi contraseña"
-              aria-label="Cambiar contraseña"
-            >
-              <KeyRound size={14} />
-            </button>
-            <button
-              type="button"
-              onClick={onLogout}
-              className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 transition hover:bg-rose-500/10 hover:text-rose-300"
-              title="Cerrar sesion de la aplicacion"
-              aria-label="Cerrar sesion"
-            >
-              <LogOut size={14} />
-            </button>
-          </div>
-        </div>
-
-        {session ? (
-          <div className="rounded-xl border border-white/[0.08] bg-white/[0.04] p-3.5">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-slate-700 to-slate-800 text-[12px] font-bold text-white ring-1 ring-white/10">
-                  {session.pal.palName.slice(0, 2).toUpperCase()}
-                </span>
-                <div className="min-w-0">
-                  <div className="truncate text-[13px] font-semibold text-white">{session.pal.palName}</div>
-                  <div className="truncate font-mono text-[11px] text-slate-500">{session.pal.palId}</div>
+            {!isCollapsed && (
+              <div className="min-w-0">
+                <div className="text-[12px] font-bold text-brand-800">Extrayendo</div>
+                <div className="truncate text-[11px] text-brand-700/80">
+                  {job?.stats.processed ?? 0} de {job?.stats.total ?? 0} conversaciones
                 </div>
               </div>
-              {isAdmin && (
+            )}
+          </div>
+        )}
+
+        {session ? (
+          <div className={`rounded-xl border border-line bg-white ${isCollapsed ? 'p-2' : 'p-3'}`}>
+            <div className={`flex items-start gap-2 ${isCollapsed ? 'justify-center' : 'justify-between'}`}>
+              <div className={`flex min-w-0 items-center gap-2.5 ${isCollapsed ? 'justify-center' : ''}`}>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-100 text-[12px] font-bold text-brand-700">
+                  {session.pal.palName.slice(0, 2).toUpperCase()}
+                </span>
+                {!isCollapsed && (
+                  <div className="min-w-0">
+                    <div className="truncate text-[13px] font-bold text-brand-900">{session.pal.palName}</div>
+                    <div className="truncate font-mono text-[11px] text-[#5b6f86]">{session.pal.palId}</div>
+                  </div>
+                )}
+              </div>
+              {!isCollapsed && isAdmin && (
                 <button
                   type="button"
                   onClick={onDisconnect}
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-500 transition hover:bg-rose-500/10 hover:text-rose-300"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#5b6f86] transition hover:bg-rose-50 hover:text-rose-600"
                   title="Desconectar Tavus (los datos quedan en MySQL)"
                   aria-label="Desconectar Tavus"
                 >
@@ -215,14 +210,87 @@ export function Sidebar({
                 </button>
               )}
             </div>
-            <div className="mt-3 flex items-center gap-1.5 text-[11px] text-emerald-300/90">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              API conectada
+            {!isCollapsed && (
+              <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                API conectada
+              </div>
+            )}
+          </div>
+        ) : (
+          !isCollapsed && (
+            <div className="rounded-xl border border-dashed border-[#c7d5e2] px-3 py-3 text-[12px] leading-relaxed text-[#5b6f86]">
+              Configura tu API Key y PAL ID para comenzar.
+            </div>
+          )
+        )}
+
+        {isCollapsed ? (
+          <div className="flex flex-col items-center gap-2 rounded-xl border border-line bg-soft p-2">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-800 text-[11.5px] font-bold text-white">
+              {initials}
+            </span>
+            <div className="flex flex-col items-center gap-1">
+              <button
+                type="button"
+                onClick={onChangePassword}
+                className="grid h-8 w-8 place-items-center rounded-lg text-[#5b6f86] transition hover:bg-white hover:text-brand-800"
+                title="Cambiar mi contraseña"
+                aria-label="Cambiar contraseña"
+              >
+                <KeyRound size={14} />
+              </button>
+              <button
+                type="button"
+                onClick={onLogout}
+                className="grid h-8 w-8 place-items-center rounded-lg text-[#5b6f86] transition hover:bg-rose-50 hover:text-rose-600"
+                title="Cerrar sesión de la aplicación"
+                aria-label="Cerrar sesión"
+              >
+                <LogOut size={14} />
+              </button>
             </div>
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-white/10 px-3.5 py-3 text-[12px] leading-relaxed text-slate-500">
-            Configura tu API Key y PAL ID para comenzar.
+          <div className="rounded-xl border border-line bg-soft p-2.5">
+            <div className="flex items-center gap-2.5">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-800 text-[11.5px] font-bold text-white">
+                {initials}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-[12.5px] font-bold text-brand-900">{displayName}</div>
+                <div className="truncate text-[11px] text-[#5b6f86]">{user.email}</div>
+              </div>
+            </div>
+            <div className="mt-2 flex items-center justify-between gap-2 border-t border-[#e2eaf2] pt-2">
+              <span
+                className={`inline-flex rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider ${
+                  isAdmin ? 'bg-[#fff2d9] text-[#8a5300]' : 'bg-brand-100 text-brand-700'
+                }`}
+              >
+                {isAdmin ? 'Administrador' : 'Usuario'}
+              </span>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={onChangePassword}
+                  className="grid h-7 w-7 place-items-center rounded-lg text-[#5b6f86] transition hover:bg-white hover:text-brand-800"
+                  title="Cambiar mi contraseña"
+                  aria-label="Cambiar contraseña"
+                >
+                  <KeyRound size={13} />
+                </button>
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  className="grid h-7 w-7 place-items-center rounded-lg text-[#5b6f86] transition hover:bg-rose-50 hover:text-rose-600"
+                  title="Cerrar sesión de la aplicación"
+                  aria-label="Cerrar sesión"
+                >
+                  <LogOut size={13} />
+                </button>
+              </div>
+            </div>
           </div>
         )}
       </div>
@@ -231,7 +299,13 @@ export function Sidebar({
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] lg:block">{content}</aside>
+      <aside
+        className={`fixed bottom-4 left-4 top-4 z-40 hidden transition-[width] duration-200 lg:block ${
+          collapsed ? 'w-[76px]' : 'w-[240px]'
+        }`}
+      >
+        {content(collapsed)}
+      </aside>
 
       <div
         className={`fixed inset-0 z-50 lg:hidden ${mobileOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
@@ -239,16 +313,16 @@ export function Sidebar({
       >
         <div
           onClick={onCloseMobile}
-          className={`absolute inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity duration-200 ${
+          className={`absolute inset-0 bg-[#0b1e3a]/45 backdrop-blur-sm transition-opacity duration-200 ${
             mobileOpen ? 'opacity-100' : 'opacity-0'
           }`}
         />
         <div
-          className={`absolute inset-y-0 left-0 w-[286px] shadow-2xl transition-transform duration-300 ${
+          className={`absolute inset-y-0 left-0 w-[286px] p-3 shadow-float transition-transform duration-300 ${
             mobileOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
-          {content}
+          {content(false)}
         </div>
       </div>
     </>

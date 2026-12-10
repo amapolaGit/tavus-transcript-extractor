@@ -48,58 +48,58 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
   }
 
   return (
-    <div className="grid min-h-screen bg-[#0b1220] lg:grid-cols-[1.1fr_minmax(0,1fr)]">
+    <div className="grid min-h-screen bg-canvas lg:grid-cols-[1.1fr_minmax(0,1fr)]">
       <div className="relative hidden flex-col justify-between overflow-hidden p-12 lg:flex">
-        <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-brand-600/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
+        <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-brand-300/40 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-brand-200/50 blur-3xl" />
         <div className="relative">
           <Logo />
         </div>
 
         <div className="relative max-w-md">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-200 ring-1 ring-white/10">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-700 ring-1 ring-brand-200">
             <ShieldCheck size={12} />
             Acceso seguro
           </span>
-          <h1 className="mt-5 text-[35px] font-extrabold leading-tight tracking-tight text-white">
+          <h1 className="mt-5 text-[35px] font-extrabold leading-tight tracking-tight text-brand-900">
             Tu historial de conversaciones, siempre disponible.
           </h1>
-          <p className="mt-3 text-[14px] leading-relaxed text-slate-400">
-            Inicia sesion para revisar las transcripciones, la percepcion de Tavus y los datos de
+          <p className="mt-3 text-[14px] leading-relaxed text-[#4f6480]">
+            Inicia sesión para revisar las transcripciones, la percepción de Tavus y los datos de
             clientes desde cualquier lugar.
           </p>
-          <div className="mt-8 grid gap-2.5 text-[12.5px] text-slate-400">
+          <div className="mt-8 grid gap-2.5 text-[12.5px] text-[#33506f]">
             <span className="flex items-center gap-2">
-              <Database size={13} className="text-emerald-400" />
-              Sincronizacion incremental guardada en MySQL
+              <Database size={13} className="text-emerald-600" />
+              Sincronización incremental automática
             </span>
             <span className="flex items-center gap-2">
-              <ShieldCheck size={13} className="text-emerald-400" />
+              <ShieldCheck size={13} className="text-emerald-600" />
               Solo se consultan conversaciones nuevas o actualizadas
             </span>
           </div>
         </div>
 
-        <div className="relative text-[11px] uppercase tracking-[0.16em] text-slate-600">
-          Tavus Transcripts · Extract &amp; export
+        <div className="relative text-[11px] uppercase tracking-[0.16em] text-[#5b6f86]">
+          Octopus · Inteligencia omnicanal
         </div>
       </div>
 
       <div className="flex items-center justify-center bg-canvas px-5 py-10 sm:px-8">
         <div className="animate-fade-up w-full max-w-[420px]">
           <div className="mb-6 flex justify-center lg:hidden">
-            <div className="rounded-2xl bg-[#0b1220] px-5 py-4 shadow-lg">
+            <div className="rounded-2xl border border-line bg-white px-5 py-4 shadow-panel">
               <Logo />
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-panel sm:p-8">
+          <div className="rounded-2xl border border-line bg-white p-6 shadow-panel sm:p-8">
             <div className="text-center">
-              <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+              <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-brand-100 text-brand-600 ring-1 ring-brand-200">
                 <LockKeyhole size={22} />
               </div>
-              <h2 className="mt-4 text-[22px] font-extrabold tracking-tight text-slate-900">
-                Iniciar sesion
+              <h2 className="mt-4 text-[22px] font-extrabold tracking-tight text-brand-900">
+                Iniciar sesión
               </h2>
               <p className="mt-1 text-[13px] text-slate-500">
                 Ingresa con tu correo y contraseña para continuar.

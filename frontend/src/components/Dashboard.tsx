@@ -90,7 +90,7 @@ export function Dashboard({
             ? 'Valida tu API Key y el PAL ID para habilitar el panel de extraccion.'
             : 'Un administrador debe conectar Tavus con las credenciales del servidor. Cuando lo haga, veras aqui las conversaciones.'
         }
-        actionLabel={isAdmin ? 'Ir a configuracion' : 'Ver estado'}
+        actionLabel={isAdmin ? 'Ir a configuración' : undefined}
         onAction={onGoConfig}
       />
     );
@@ -164,7 +164,7 @@ export function Dashboard({
           </div>
         </section>
 
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
           <StatCard icon={MessagesSquare} label="Conversaciones" value="—" hint="Aun sin extraer" tone="slate" />
           <StatCard icon={CheckCircle2} label="Procesadas" value="—" hint="Pendiente de inicio" tone="slate" />
           <StatCard icon={FileText} label="Transcripciones" value="—" hint="Listas para exportar" tone="slate" />
@@ -182,7 +182,7 @@ export function Dashboard({
 
   return (
     <div className="animate-fade-up space-y-5">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
         <StatCard
           icon={MessagesSquare}
           label="Conversaciones"
@@ -207,7 +207,7 @@ export function Dashboard({
         />
         <StatCard
           icon={FileQuestion}
-          label="Sin transcripcion"
+          label="Sin transcripción"
           value={numberFormat.format(stats.withoutTranscript)}
           hint={
             stats.active > 0
@@ -225,14 +225,14 @@ export function Dashboard({
         />
       </div>
 
-      <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-panel">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+      <section className="overflow-hidden rounded-2xl border border-line bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-soft px-5 py-4">
           <div className="flex items-center gap-3">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
               <Layers3 size={16} />
             </span>
             <div>
-              <h2 className="text-[15px] font-bold tracking-tight text-slate-900">Progreso de la extraccion</h2>
+              <h2 className="text-[15px] font-bold tracking-tight text-slate-900">Progreso de la extracción</h2>
               <p className="text-[11.5px] text-slate-400">{phase.description}</p>
             </div>
           </div>
@@ -372,8 +372,8 @@ export function Dashboard({
       </section>
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-panel">
-          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+        <section className="overflow-hidden rounded-2xl border border-line bg-white">
+          <div className="flex items-center justify-between border-b border-line bg-soft px-5 py-3.5">
             <div className="flex items-center gap-2">
               <h2 className="text-[14px] font-bold text-slate-900">Conversaciones recientes</h2>
               <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-bold text-slate-500">
@@ -437,8 +437,8 @@ export function Dashboard({
           )}
         </section>
 
-        <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-panel">
-          <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+        <section className="overflow-hidden rounded-2xl border border-line bg-white">
+          <div className="flex items-center justify-between border-b border-line bg-soft px-5 py-3.5">
             <div className="flex items-center gap-2">
               <h2 className="text-[14px] font-bold text-slate-900">Conversaciones con error</h2>
               {stats.errors > 0 && (
@@ -524,25 +524,27 @@ function OnboardingCard({
   icon: typeof MessagesSquare;
   title: string;
   description: string;
-  actionLabel: string;
+  actionLabel?: string;
   onAction: () => void;
 }) {
   return (
     <div className="flex min-h-[60vh] items-center justify-center">
-      <div className="animate-fade-up w-full max-w-md rounded-2xl border border-slate-200/80 bg-white p-8 text-center shadow-panel">
-        <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-100">
+      <div className="animate-fade-up w-full max-w-md rounded-2xl border border-line bg-white p-8 text-center shadow-panel">
+        <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-100 text-brand-600 ring-1 ring-brand-200">
           <Icon size={24} />
         </div>
-        <h2 className="mt-4 text-[19px] font-bold tracking-tight text-slate-900">{title}</h2>
-        <p className="mx-auto mt-1.5 max-w-xs text-[13px] leading-relaxed text-slate-500">{description}</p>
-        <button
-          type="button"
-          onClick={onAction}
-          className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-[13px] font-semibold text-white transition hover:bg-brand-700"
-        >
-          {actionLabel}
-          <ArrowRight size={14} />
-        </button>
+        <h2 className="mt-4 text-[19px] font-bold tracking-tight text-brand-900">{title}</h2>
+        <p className="mx-auto mt-1.5 max-w-xs text-[13px] leading-relaxed text-[#4f6480]">{description}</p>
+        {actionLabel && (
+          <button
+            type="button"
+            onClick={onAction}
+            className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 text-[13px] font-semibold text-white transition hover:bg-brand-700"
+          >
+            {actionLabel}
+            <ArrowRight size={14} />
+          </button>
+        )}
       </div>
     </div>
   );

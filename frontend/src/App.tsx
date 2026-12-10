@@ -42,26 +42,36 @@ import { LoginScreen } from './components/LoginScreen';
 import { ChangePasswordModal } from './components/ChangePasswordModal';
 
 const STORAGE_KEY = 'tavus-transcript.session';
-const VIEW_META: Record<View, { title: string; subtitle: string }> = {
+const VIEW_META: Record<View, { title: string; subtitle: string; section: string; crumb: string }> = {
   config: {
-    title: 'Configuracion',
-    subtitle: 'Valida tu API Key y el PAL antes de iniciar la sincronizacion.',
+    title: 'Configuración',
+    subtitle: 'Valida tu API Key y el PAL antes de iniciar la sincronización.',
+    section: 'Administración',
+    crumb: 'Configuración',
   },
   dashboard: {
-    title: 'Panel de extraccion',
-    subtitle: 'Progreso en vivo, metricas del proceso y estado de las transcripciones.',
+    title: 'Panel de extracción',
+    subtitle: 'Progreso en vivo, métricas del proceso y estado de las transcripciones.',
+    section: 'Centralita',
+    crumb: 'Panel',
   },
   conversations: {
     title: 'Conversaciones',
-    subtitle: 'Explora, filtra y revisa cada transcripcion asociada al PAL.',
+    subtitle: 'Explora, filtra y revisa cada transcripción asociada al PAL.',
+    section: 'Centralita',
+    crumb: 'Conversaciones',
   },
   clients: {
     title: 'Base de clientes',
     subtitle: 'Datos de contacto y seguimiento desde Google Sheets, solo lectura.',
+    section: 'Datos',
+    crumb: 'Base de clientes',
   },
   users: {
     title: 'Usuarios y accesos',
-    subtitle: 'Crea cuentas, cambia roles y administra el acceso a la aplicacion.',
+    subtitle: 'Crea cuentas, cambia roles y administra el acceso a la aplicación.',
+    section: 'Administración',
+    crumb: 'Usuarios y roles',
   },
 };
 
@@ -77,6 +87,7 @@ export default function App() {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [publicConfig, setPublicConfig] = useState<PublicConfig | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [passwordModalOpen, setPasswordModalOpen] = useState(false);
   const [starting, setStarting] = useState(false);
   const [retrying, setRetrying] = useState(false);
@@ -141,7 +152,7 @@ export default function App() {
     setSessionReady(false);
     setAuthToken(response.token);
     setAuthUser(response.user);
-    setView('config');
+    setView(response.user.role === 'admin' ? 'config' : 'dashboard');
     previousPhase.current = null;
   }, []);
 
@@ -190,6 +201,12 @@ export default function App() {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (authUser && authUser.role !== 'admin' && view === 'config') {
+      setView('dashboard');
+    }
+  }, [authUser, view]);
 
   useEffect(() => {
     if (!authUser) return;
@@ -564,18 +581,19 @@ export default function App() {
 
   const available = job?.stats.available ?? 0;
   const isAdmin = authUser?.role === 'admin';
-  const meta = VIEW_META[view];
+  const activeView: View = view === 'config' && !isAdmin ? 'dashboard' : view;
+  const meta = VIEW_META[activeView];
   const subtitle =
-    session && view !== 'config' ? `${meta.subtitle} PAL: ${session.pal.palName}.` : meta.subtitle;
+    session && activeView !== 'config' ? `${meta.subtitle} PAL: ${session.pal.palName}.` : meta.subtitle;
 
   if (booting) {
     return (
-      <div className="grid min-h-screen place-items-center bg-[#0b1220]">
+      <div className="grid min-h-screen place-items-center bg-canvas">
         <div className="animate-fade-in flex flex-col items-center gap-5">
           <Logo />
-          <div className="flex items-center gap-2 text-[12px] font-medium text-slate-500">
-            <span className="h-1.5 w-1.5 animate-soft-pulse rounded-full bg-brand-400" />
-            Restaurando sesion...
+          <div className="flex items-center gap-2 text-[12px] font-medium text-[#5b6f86]">
+            <span className="h-1.5 w-1.5 animate-soft-pulse rounded-full bg-brand-500" />
+            Restaurando sesión...
           </div>
         </div>
       </div>
@@ -589,7 +607,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-canvas">
       <Sidebar
-        view={view}
+        view={activeView}
         onNavigate={setView}
         session={session}
         job={job}
@@ -599,21 +617,30 @@ export default function App() {
         onDisconnect={() => void handleDisconnect()}
         mobileOpen={sidebarOpen}
         onCloseMobile={() => setSidebarOpen(false)}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((value) => !value)}
       />
 
-      <div className="flex min-h-screen flex-col lg:pl-[264px]">
+      <div
+        className={`flex min-h-screen flex-col gap-4 p-4 transition-[padding] duration-200 ${
+          sidebarCollapsed ? 'lg:pl-[108px]' : 'lg:pl-[272px]'
+        }`}
+      >
         <Topbar
           title={meta.title}
           subtitle={subtitle}
+          section={meta.section}
+          crumb={meta.crumb}
           session={session}
+          user={authUser}
           available={available}
           exporting={exporting}
           onMenu={() => setSidebarOpen(true)}
           onExport={(kind) => void handleExport(kind)}
         />
 
-        <main className="mx-auto w-full max-w-[1460px] flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
-          {view === 'config' && (
+        <main className="w-full flex-1">
+          {activeView === 'config' && isAdmin && (
             <ConfigPanel
               session={session}
               job={job}
@@ -628,7 +655,7 @@ export default function App() {
             />
           )}
 
-          {view === 'dashboard' && (
+          {activeView === 'dashboard' && (
             <Dashboard
               session={session}
               job={job}
@@ -646,7 +673,7 @@ export default function App() {
             />
           )}
 
-          {view === 'conversations' && (
+          {activeView === 'conversations' && (
             <ConversationsView
               session={session}
               job={job}
@@ -661,19 +688,15 @@ export default function App() {
             />
           )}
 
-          {view === 'clients' && <ClientsView notify={notify} />}
+          {activeView === 'clients' && <ClientsView notify={notify} />}
 
-          {view === 'users' && isAdmin && (
+          {activeView === 'users' && isAdmin && (
             <UsersView currentUser={authUser} notify={notify} />
           )}
         </main>
 
-        <footer className="mx-auto flex w-full max-w-[1460px] flex-wrap items-center justify-between gap-2 px-4 pb-5 text-[11px] text-slate-400 sm:px-6 lg:px-8">
-          <span>Tavus Transcript Extractor · Solo lectura sobre la API v2 de Tavus</span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-1 w-1 rounded-full bg-emerald-400" />
-            Persistencia MySQL · Sincronizacion incremental
-          </span>
+        <footer className="flex w-full flex-wrap items-center justify-between gap-2 text-[11px] text-[#5b6f86]">
+          <span>Octopus · Tavus Transcript Extractor · Solo lectura sobre la API v2 de Tavus</span>
         </footer>
       </div>
 
