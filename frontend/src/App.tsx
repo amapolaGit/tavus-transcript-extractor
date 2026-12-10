@@ -696,7 +696,7 @@ export default function App() {
         </main>
 
         <footer className="flex w-full flex-wrap items-center justify-between gap-2 text-[11px] text-[#5b6f86]">
-          <span>Octopus · Tavus Transcript Extractor · Solo lectura sobre la API v2 de Tavus</span>
+          <span>Octopus · Transcript Extractor · </span>
         </footer>
       </div>
 
